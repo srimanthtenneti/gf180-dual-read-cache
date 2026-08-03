@@ -445,6 +445,95 @@ Still required before a silicon-ready claim:
 - run cell-mismatch, sense-offset, and Monte Carlo yield analysis;
 - check power-up, supply noise, long retention, EM/IR, and antenna constraints.
 
+## Engineering learnings
+
+The following conclusions come from the implemented GF180 blocks and the
+verification evidence above. They are design lessons, not additional signoff
+claims.
+
+### Architecture
+
+- **Independent read ports require independent paths.** Adding a second read
+  stack to the 10T cell is only part of the solution. Each port also needs its
+  own RWL decode, RBL, precharge, sense timing, and output path; otherwise a
+  shared peripheral becomes the true throughput limit.
+- **Decoupled read stacks greatly simplify read stability.** The storage nodes
+  are not directly disturbed by an asserted read wordline. This allowed
+  simultaneous same-row and different-row reads, repeated read-disturb tests,
+  and half-select checks to pass in the current extracted-device matrix. The
+  cost is four extra transistors per cell plus duplicated read routing.
+- **Parallel way access is a deliberate latency-for-energy trade.** Sensing all
+  four ways while comparing tags removes a serial tag-then-data step, but it
+  activates four arrays to return one matching word. Way prediction or a
+  sequential lookup could reduce dynamic energy if the application can accept
+  an extra stage or occasional replay.
+- **A single write port still needs explicit scheduling.** Two reads can
+  proceed independently, but a same-row read/write collision is not inherently
+  resolved by the cell. The controller must stall, forward, or define the
+  returned value.
+- **Small local arrays are easier to drive and characterize.** The 64-row slice
+  limits wordline and bitline length; the 256 MiB target is obtained by banking
+  these slices rather than building one monolithic array. The bank-selection
+  and interconnect hierarchy must eventually be included in the latency and
+  power budget.
+
+### Circuit and layout
+
+- **Bitcell pitch becomes a hard physical interface.** Matching the precharge
+  cell to the 7 um bitcell width avoids column-pitch expansion. Decoder,
+  sensing, write, tag, and mux placement should likewise be planned from array
+  pitch and routing demand, not optimized as unrelated rectangles.
+- **Critical paths benefited from custom 3.3 V circuits.** In this environment,
+  the available 5 V-tolerant standard-cell baseline did not meet the intended
+  latency. Custom predecode, tapered wordline drive, sensing, dynamic tag
+  comparison, and transmission-gate selection produced a block-level component
+  sum of 860.72 to 976.00 ps across the characterized anchors. That sum is a
+  useful budget, not a routed-macro timing result.
+- **A tracking reference is only useful when timing tracks too.** The replica
+  RBL helps the sense amplifier follow process, voltage, temperature, and load,
+  but precharge release, wordline assertion, reference development, and sense
+  enable must remain ordered with margin. Extracted control-net skew can undo
+  the benefit of a well-matched replica circuit.
+- **Leaf compaction does not predict final macro area.** Diffusion sharing,
+  folding, and shared routing recovered substantial block area, but the final
+  size will be dominated by array tiling, power delivery, control routing,
+  pin access, and spacing between repeated structures. The 5.2367 mm2 GDS is
+  therefore retained as a placement experiment, not advertised as the final
+  four-way macro area.
+- **Power connectivity must be designed across hierarchy boundaries.** A block
+  may be geometrically DRC clean and have matching extracted circuit pairs
+  while still failing the top-level `vss` must-connect requirement. Higher-level
+  VDD/VSS straps and legal connection points need to be part of the floorplan,
+  not left as a post-layout repair.
+
+### Verification
+
+- **DRC, LVS, extraction, and functional simulation answer different
+  questions.** DRC checks geometry, LVS compares connectivity, extracted-device
+  simulation exercises recovered transistors, and PEX adds the routed
+  interconnect parasitics that determine final delay. Passing one level cannot
+  substitute for the next.
+- **Exhaustive local tests found more than a few directed vectors would.** The
+  64x79 one-way array was checked across all 5,056 storage locations and 7,426
+  extracted-device observations, including dual-port, disturb, hold, PVT, and
+  load cases. Exhaustive testing is practical at this hierarchy level and
+  should be preserved as ways and banks are integrated.
+- **Report margin, not only pass/fail.** The weakest observed RBL separation was
+  461.46 mV against a 198 mV requirement. Keeping both values makes regression
+  visible before a test crosses the failure threshold.
+- **Mixed PVT anchors do not isolate temperature dependence.** The current
+  anchors change process, voltage, and temperature together. They bracket named
+  operating cases, but a separate one-variable sweep is required to attribute
+  a change specifically to temperature, supply, or process.
+- **Explicit lumped loads are a stepping stone, not final RC evidence.** They
+  are valuable for sensitivity and bracketing, while only the fully routed
+  macro PEX can expose coupling, control skew, asymmetric routes, and the real
+  distributed wordline/bitline behavior.
+- **Deterministic corners do not establish yield.** The remaining Monte Carlo
+  work is necessary to measure bitcell mismatch, sense-amplifier offset, and
+  low-probability failures. Nominal and SS/TT/FF success should not be converted
+  into a yield claim.
+
 ## Source and evidence map
 
 | Area | Primary files |
