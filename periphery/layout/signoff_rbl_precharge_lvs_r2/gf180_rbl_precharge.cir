@@ -1,0 +1,6 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 03/08/2026 09:03
+
+.SUBCKT gf180_rbl_precharge precharge_n rbl vdd
+M$1 rbl precharge_n vdd vdd pfet_03v3 L=0.28U W=12U AS=3.48P AD=3.48P PS=17.48U
++ PD=17.48U
+.ENDS gf180_rbl_precharge

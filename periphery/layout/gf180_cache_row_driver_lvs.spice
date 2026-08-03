@@ -1,0 +1,15 @@
+* GF180 custom final row-decode and tapered wordline-driver leaf
+.SUBCKT gf180_cache_row_driver p0 p1 tile_en rwl vdd vss
+Mn0 fn p0 n0 vss nfet_03v3 L=0.28u W=4u
+Mn1 n0 p1 n1 vss nfet_03v3 L=0.28u W=4u
+Mn2 n1 tile_en vss vss nfet_03v3 L=0.28u W=4u
+Mp0 fn p0 vdd vdd pfet_03v3 L=0.28u W=2.5u
+Mp1 fn p1 vdd vdd pfet_03v3 L=0.28u W=2.5u
+Mp2 fn tile_en vdd vdd pfet_03v3 L=0.28u W=2.5u
+Mn3 b0 fn vss vss nfet_03v3 L=0.28u W=2u
+Mp3 b0 fn vdd vdd pfet_03v3 L=0.28u W=4u
+Mn4 b1 b0 vss vss nfet_03v3 L=0.28u W=7u
+Mp4 b1 b0 vdd vdd pfet_03v3 L=0.28u W=14u
+Mn5 rwl b1 vss vss nfet_03v3 L=0.28u W=22u
+Mp5 rwl b1 vdd vdd pfet_03v3 L=0.28u W=44u
+.ENDS gf180_cache_row_driver

@@ -1,0 +1,21 @@
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+Using KLU as Direct Linear Solver
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: dynamic tag replica ss_m25_3v00
+
+Doing analysis at TEMP = -25.000000 and TNOM = 27.000000
+
+ Reference value :  3.21140e-10
+ Reference value :  6.87640e-10
+ Reference value :  1.12825e-09
+ Reference value :  1.52375e-09
+ Reference value :  1.95075e-09
+No. of Data Rows : 4014
+eval50              =  1.010000e-09
+ml50                =  1.420918e-09
+replica_delay       =  4.109183e-10 targ=  1.420918e-09 trig=  1.010000e-09
+ngspice-42 done

@@ -1,0 +1,26 @@
+* GF180MCU 3.3 V high-drive single-ended sense amplifier.
+*
+* A clock-gated NMOS differential preamplifier compares RBL with RBL_REF.
+* Its PMOS current-mirror load produces a large single-ended swing, and two
+* tapered CMOS stages isolate the analog node and provide rail-to-rail drive.
+* DOUT=1 when RBL<RBL_REF, matching stored Q=1 in the 10T cell.
+.subckt gf180_se_boosted_sa rbl rbl_ref sen dout dout_b vdd vss
+
+* High-gm input pair.  Gate-only bitline connection minimizes RBL loading.
+Mtail tail sen vss vss nfet_03v3.0 W=0.60u L=0.28u
+Min_d nmirror rbl     tail vss nfet_03v3.0 W=4.00u L=0.28u
+Min_r namp    rbl_ref tail vss nfet_03v3.0 W=4.00u L=0.28u
+
+* Matched PMOS current-mirror load; NAMP rises for RBL>RBL_REF.
+Mpm_d nmirror nmirror vdd vdd pfet_03v3.0 W=4.00u L=0.35u
+Mpm_r namp    nmirror vdd vdd pfet_03v3.0 W=4.00u L=0.35u
+
+* Tapered static output stages.  The first inversion restores stored Q.
+Mbuf0n nbuf namp vss vss nfet_03v3.0 W=2.00u L=0.28u
+Mbuf0p nbuf namp vdd vdd pfet_03v3.0 W=4.00u L=0.28u
+Mbuf1n dout_b nbuf vss vss nfet_03v3.0 W=3.00u L=0.28u
+Mbuf1p dout_b nbuf vdd vdd pfet_03v3.0 W=6.00u L=0.28u
+Mbuf2n dout dout_b vss vss nfet_03v3.0 W=5.00u L=0.28u
+Mbuf2p dout dout_b vdd vdd pfet_03v3.0 W=10.00u L=0.28u
+
+.ends gf180_se_boosted_sa

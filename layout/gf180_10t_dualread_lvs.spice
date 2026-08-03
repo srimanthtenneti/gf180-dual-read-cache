@@ -1,0 +1,14 @@
+* LVS reference for the connected GF180 10T dual-read SRAM bitcell.
+.subckt gf180_sram10t_2r bl br rbl0 rbl1 wl rwl0 rwl1 vdd vss
+Mpu0 q    qb   vdd vdd pfet_03v3 w=1.20u l=0.50u
+Mpd0 q    qb   vss vss nfet_03v3 w=0.80u l=0.50u
+Mpu1 qb   q    vdd vdd pfet_03v3 w=1.20u l=0.50u
+Mpd1 qb   q    vss vss nfet_03v3 w=0.80u l=0.50u
+Mwa0 q    wl   bl  vss nfet_03v3 w=0.70u l=0.50u
+Mwa1 qb   wl   br  vss nfet_03v3 w=0.70u l=0.50u
+Mr0a r0n  rwl0 vss vss nfet_03v3 w=0.70u l=0.50u
+Mr0b rbl0 q    r0n vss nfet_03v3 w=0.70u l=0.50u
+Mr1a r1n  rwl1 vss vss nfet_03v3 w=0.70u l=0.50u
+Mr1b rbl1 q    r1n vss nfet_03v3 w=0.70u l=0.50u
+.ends gf180_sram10t_2r
+.end

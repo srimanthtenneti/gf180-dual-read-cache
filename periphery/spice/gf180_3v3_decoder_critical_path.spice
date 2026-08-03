@@ -1,0 +1,49 @@
+* Custom 3.3 V 3x8/3x8 cache decoder critical path.
+* The testbench supplies process models, PVT sources, and extracted RWL RC.
+
+.subckt cache_inv a z vdd vss WN=1u WP=2u
+Mn z a vss vss nfet_03v3 L=0.28u W={WN}
+Mp z a vdd vdd pfet_03v3 L=0.28u W={WP}
+.ends cache_inv
+
+.subckt cache_nand3 a b c zn vdd vss WN=3u WP=2u
+Mn0 zn a n0 vss nfet_03v3 L=0.28u W={WN}
+Mn1 n0 b n1 vss nfet_03v3 L=0.28u W={WN}
+Mn2 n1 c vss vss nfet_03v3 L=0.28u W={WN}
+Mp0 zn a vdd vdd pfet_03v3 L=0.28u W={WP}
+Mp1 zn b vdd vdd pfet_03v3 L=0.28u W={WP}
+Mp2 zn c vdd vdd pfet_03v3 L=0.28u W={WP}
+.ends cache_nand3
+
+.subckt cache_decoder_selected_path addr addr_b tile_en rwl_far vdd vss RWL_R=145.7 RWL_C=34.6f
+* Selected 3-bit predecode.  addr/addr_b represent the one changing literal;
+* the other two selected literals are already high.
+Xpre addr vdd vdd pre_n vdd vss cache_nand3 WN=3u WP=2u
+Xpre_inv pre_n pre_sel vdd vss cache_inv WN=4u WP=8u
+
+* Seven electrically equivalent final NAND input loads plus the selected one.
+* Their other inputs are low so dummy outputs remain quiescent.
+Xf0 pre_sel vdd tile_en final_n vdd vss cache_nand3 WN=4u WP=2.5u
+Xf1 pre_sel vss vss dummy1 vdd vss cache_nand3 WN=4u WP=2.5u
+Xf2 pre_sel vss vss dummy2 vdd vss cache_nand3 WN=4u WP=2.5u
+Xf3 pre_sel vss vss dummy3 vdd vss cache_nand3 WN=4u WP=2.5u
+Xf4 pre_sel vss vss dummy4 vdd vss cache_nand3 WN=4u WP=2.5u
+Xf5 pre_sel vss vss dummy5 vdd vss cache_nand3 WN=4u WP=2.5u
+Xf6 pre_sel vss vss dummy6 vdd vss cache_nand3 WN=4u WP=2.5u
+Xf7 pre_sel vss vss dummy7 vdd vss cache_nand3 WN=4u WP=2.5u
+
+* Three inversions after the active-low final node preserve an active-high RWL
+* while providing a near-geometric electrical taper.
+Xb0 final_n b0 vdd vss cache_inv WN=2u WP=4u
+Xb1 b0 b1 vdd vss cache_inv WN=7u WP=14u
+Xb2 b1 rwl_near vdd vss cache_inv WN=22u WP=44u
+
+* Distributed 448 um M3 wordline.  The explicit capacitors include the
+* measured 64 read-access gate load; RWL_C is wire capacitance only.
+Rwl0 rwl_near rwl_mid {RWL_R/2}
+Rwl1 rwl_mid rwl_far {RWL_R/2}
+Cwire0 rwl_mid vss {RWL_C/2}
+Cwire1 rwl_far vss {RWL_C/2}
+Cgate0 rwl_mid vss 46.4859f
+Cgate1 rwl_far vss 46.4859f
+.ends cache_decoder_selected_path

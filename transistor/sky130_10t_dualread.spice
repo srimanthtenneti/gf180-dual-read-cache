@@ -1,0 +1,17 @@
+* Sky130 10T SRAM cell: 6T storage + two isolated 2T read ports
+.subckt sram10t_2r bl br rbl0 rbl1 wl rwl0 rwl1 vdd vss
+* Cross-coupled storage inverters
+Xpu0 q qb vdd vdd sky130_fd_pr__pfet_01v8 W=0.42 L=0.15
+Xpd0 q qb vss vss sky130_fd_pr__nfet_01v8 W=0.42 L=0.15
+Xpu1 qb q vdd vdd sky130_fd_pr__pfet_01v8 W=0.42 L=0.15
+Xpd1 qb q vss vss sky130_fd_pr__nfet_01v8 W=0.42 L=0.15
+* Write access devices
+Xwa0 q wl bl vss sky130_fd_pr__nfet_01v8 W=0.32 L=0.15
+Xwa1 qb wl br vss sky130_fd_pr__nfet_01v8 W=0.32 L=0.15
+* Read port 0: internal dynamic read node -> RBL0
+Xr0a r0n rwl0 vss vss sky130_fd_pr__nfet_01v8 W=0.32 L=0.15
+Xr0b rbl0 q r0n vss sky130_fd_pr__nfet_01v8 W=0.32 L=0.15
+* Read port 1: internal dynamic read node -> RBL1
+Xr1a r1n rwl1 vss vss sky130_fd_pr__nfet_01v8 W=0.32 L=0.15
+Xr1b rbl1 qb r1n vss sky130_fd_pr__nfet_01v8 W=0.32 L=0.15
+.ends sram10t_2r

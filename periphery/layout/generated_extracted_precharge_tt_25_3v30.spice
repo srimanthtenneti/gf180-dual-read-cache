@@ -1,0 +1,20 @@
+.title LVS-extracted RBL precharge tt_25_3v30
+.include /home/srimanth/cache_tile/periphery/layout/signoff_rbl_precharge_lvs_r2/gf180_rbl_precharge.cir
+.include /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice nfet_03v3_t
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice pfet_03v3_t
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice noise_corner
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice fets_mm
+.temp 25
+Vvdd vdd 0 3.3
+Vpch precharge_n 0 PULSE(3.3 0 1n 20p 20p 1n 4n)
+Xdut precharge_n rbl vdd gf180_rbl_precharge
+Crbl rbl 0 40f
+Rinit rbl 0 1meg
+.control
+set noaskquit
+tran 0.5p 2n
+meas tran delay trig v(precharge_n) val=1.65 fall=1 targ v(rbl) val=2.9699999999999998 rise=1
+quit
+.endc
+.end

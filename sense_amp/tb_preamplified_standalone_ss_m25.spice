@@ -1,0 +1,25 @@
+.title GF180 preamplified StrongARM SA standalone: SS -25C 3.3V
+.include /home/srimanth/cache_tile/sense_amp/gf180_singleended_preamplified_sa.spice
+.include /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice nfet_03v3_s
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice pfet_03v3_s
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice noise_corner
+.temp -25
+Vvdd vdd 0 3.3
+Vpre pre_en 0 PULSE(0 3.3 900p 20p 20p 450p 2n)
+Vsen sen 0 PULSE(0 3.3 1n 20p 20p 350p 2n)
+Vdata_low  rbl_low  0 3.050
+Vdata_high rbl_high 0 3.150
+Vref0 ref0 0 3.100
+Vref1 ref1 0 3.100
+Xsa_q1 rbl_low  ref0 pre_en sen dout_q1 doutb_q1 vdd 0 gf180_se_preamplified_sa
+Xsa_q0 rbl_high ref1 pre_en sen dout_q0 doutb_q0 vdd 0 gf180_se_preamplified_sa
+Cq1 dout_q1 0 20f
+Cq0 dout_q0 0 20f
+.control
+set noaskquit
+tran 0.25p 1.5n
+wrdata /home/srimanth/cache_tile/sense_amp/preamplified_standalone_ss_m25_waveforms.dat time v(pre_en) v(sen) v(dout_q1) v(dout_q0) v(xsa_q1.pa) v(xsa_q1.pb)
+quit
+.endc
+.end

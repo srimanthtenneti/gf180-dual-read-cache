@@ -1,0 +1,32 @@
+* GF180MCU 3.3 V clocked single-ended voltage-latch sense amplifier.
+*
+* Interface:
+*   RBL     - data read bitline; the 10T cell discharges it when stored Q=1
+*   RBL_REF - matched reference bitline, between the high and discharged levels
+*   SEN     - low: sample/reset, high: isolate inputs and regenerate
+*   DOUT    - recovered stored Q (high when RBL < RBL_REF)
+*   DOUT_B  - complementary output
+*
+* The input PMOS devices sample RBL/RBL_REF onto SN/SNB while SEN=0.
+* When SEN rises they isolate the bitlines; the cross-coupled latch regenerates.
+* Two output inverters prevent external loading from unbalancing the latch.
+.subckt gf180_se_latch_sa rbl rbl_ref sen dout dout_b vdd vss
+
+* Clocked latch: strong tail and symmetric cross-coupled devices.
+Mtail ntail sen vss vss nfet_03v3.0 W=12.00u L=0.28u
+Mln0 sn  snb ntail vss nfet_03v3.0 W=2.00u L=0.28u
+Mln1 snb sn  ntail vss nfet_03v3.0 W=2.00u L=0.28u
+Mlp0 sn  snb vdd vdd pfet_03v3.0 W=4.00u L=0.28u
+Mlp1 snb sn  vdd vdd pfet_03v3.0 W=4.00u L=0.28u
+
+* PMOS sampling/isolation devices pass the near-VDD bitline levels strongly.
+Msample_data sn  sen rbl     vdd pfet_03v3.0 W=3.00u L=0.28u
+Msample_ref  snb sen rbl_ref vdd pfet_03v3.0 W=3.00u L=0.28u
+
+* Buffered rail-to-rail outputs.  DOUT=1 represents stored Q=1/RBL discharged.
+Moutn  dout   sn  vss vss nfet_03v3.0 W=2.00u L=0.28u
+Moutp  dout   sn  vdd vdd pfet_03v3.0 W=4.00u L=0.28u
+Moutbn dout_b snb vss vss nfet_03v3.0 W=2.00u L=0.28u
+Moutbp dout_b snb vdd vdd pfet_03v3.0 W=4.00u L=0.28u
+
+.ends gf180_se_latch_sa

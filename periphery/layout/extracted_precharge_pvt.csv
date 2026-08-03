@@ -1,0 +1,5 @@
+corner,temperature_c,vdd_v,load_ff,precharge_to_90_ps,pass
+ss_m25_3v00,-25,3.0,40,91.22462,True
+ss_m25_3v30,-25,3.3,40,83.83476,True
+tt_25_3v30,25,3.3,40,79.81024000000001,True
+ff_125_3v60,125,3.6,40,76.91679,True

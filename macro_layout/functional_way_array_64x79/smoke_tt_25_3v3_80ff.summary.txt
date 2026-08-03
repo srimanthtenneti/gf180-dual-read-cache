@@ -1,0 +1,10 @@
+case=smoke_tt_25_3v3_80ff
+returncode=0
+elapsed_s=97.555
+checks=158
+passed=158
+failed=0
+sense_groups=2
+required_margin_v=0.198000
+minimum_margin_v=1.460518
+overall_pass=True

@@ -1,0 +1,5 @@
+* GF180 3.3 V tracking-reference layout reference
+.SUBCKT gf180_tracking_rbl_ref rbl_ref rwl vdd vss
+Mref_gate rbl_ref vdd nref vss nfet_03v3 L=0.50u W=0.47u
+Mref_sel nref rwl vss vss nfet_03v3 L=0.50u W=0.47u
+.ENDS gf180_tracking_rbl_ref

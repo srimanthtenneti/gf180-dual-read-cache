@@ -1,0 +1,7 @@
+* PVT-tracking reference branch for the single-ended 10T read port.
+* The read stack uses half the bitcell read-device width (0.35um vs 0.70um),
+* placing RBL_REF between an undischarged RBL and a selected Q=1 RBL.
+.subckt gf180_halfcurrent_rbl_ref rbl_ref rwl vdd vss
+Mref_gate rbl_ref vdd nref vss nfet_03v3.0 W=0.35u L=0.50u
+Mref_sel  nref rwl vss vss nfet_03v3.0 W=0.35u L=0.50u
+.ends gf180_halfcurrent_rbl_ref

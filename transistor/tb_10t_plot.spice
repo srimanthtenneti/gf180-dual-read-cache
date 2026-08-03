@@ -1,0 +1,22 @@
+.title 10T dual-read transient
+.include /home/srimanth/cache_tile/transistor/sky130_10t_dualread.spice
+.lib /home/srimanth/.volare/volare/sky130/versions/c6d73a35f524070e85faff4a6a9eef49553ebc2b/sky130A/libs.tech/ngspice/sky130.lib.spice ss
+.temp -25
+Vvdd vdd 0 1.8
+Vss vss 0 0
+Vbl bl 0 0
+Vbr br 0 1.8
+Vwl wl 0 0
+Cbl0 rbl0 0 20f IC=1.8
+Cbl1 rbl1 0 20f IC=1.8
+Vrwl0 rwl0 0 PULSE(0 1.8 1n 20p 20p 2n 4n)
+Vrwl1 rwl1 0 PULSE(0 1.8 1n 20p 20p 2n 4n)
+Xcell bl br rbl0 rbl1 wl rwl0 rwl1 vdd vss sram10t_2r
+.ic V(xcell.q)=0 V(xcell.qb)=1.8 V(xcell.r0n)=0 V(xcell.r1n)=0
+.control
+set noaskquit
+tran 10p 4n uic
+wrdata /home/srimanth/cache_tile/transistor/dualread_waveforms.dat time v(rbl0) v(rbl1) v(xcell.q) v(xcell.qb)
+quit
+.endc
+.end

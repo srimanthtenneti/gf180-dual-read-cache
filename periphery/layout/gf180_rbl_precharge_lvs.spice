@@ -1,0 +1,4 @@
+* GF180 3.3 V per-column single-ended read-bitline precharge
+.SUBCKT gf180_rbl_precharge precharge_n rbl vdd
+Mpch rbl precharge_n vdd vdd pfet_03v3 L=0.28u W=12.00u
+.ENDS gf180_rbl_precharge

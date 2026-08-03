@@ -1,0 +1,8 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 02/08/2026 15:02
+
+.SUBCKT gf180_tracking_rbl_ref rbl_ref rwl vdd vss
+M$1 vss rwl \$4 vss nfet_03v3 L=0.5U W=0.47U AS=0.2068P AD=0.2068P PS=1.82U
++ PD=1.82U
+M$2 \$4 vdd rbl_ref vss nfet_03v3 L=0.5U W=0.47U AS=0.2068P AD=0.2068P PS=1.82U
++ PD=1.82U
+.ENDS gf180_tracking_rbl_ref

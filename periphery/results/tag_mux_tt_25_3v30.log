@@ -1,0 +1,37 @@
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+Using KLU as Direct Linear Solver
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: dynamic tag and custom mux tt_25_3v30
+
+Doing analysis at TEMP = 25.000000 and TNOM = 27.000000
+
+ Reference value :  1.33640e-10
+ Reference value :  3.24140e-10
+ Reference value :  5.06140e-10
+ Reference value :  6.90640e-10
+ Reference value :  8.94640e-10
+ Reference value :  1.07125e-09
+ Reference value :  1.25425e-09
+ Reference value :  1.43110e-09
+ Reference value :  1.59975e-09
+ Reference value :  1.77725e-09
+ Reference value :  1.93125e-09
+ Reference value :  2.11325e-09
+ Reference value :  2.29975e-09
+ Reference value :  2.48375e-09
+ Reference value :  2.66925e-09
+ Reference value :  2.84925e-09
+No. of Data Rows : 6026
+eval50              =  1.010000e-09
+hit50               =  1.670702e-09
+tag_hit_delay       =  6.607020e-10 targ=  1.670702e-09 trig=  1.010000e-09
+miss_hit_max        =  7.708700e-05 at=  1.421105e-09
+match_ml_min        =  3.334156e+00 at=  2.499750e-09
+d50                 =  1.510000e-09
+q50                 =  1.550765e-09
+mux_delay           =  4.076520e-11 targ=  1.550765e-09 trig=  1.510000e-09
+ngspice-42 done

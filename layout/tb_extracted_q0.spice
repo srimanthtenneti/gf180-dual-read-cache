@@ -1,0 +1,25 @@
+.title GF180 extracted 10T dual-read SRAM: write/read Q=0
+.include /home/srimanth/cache_tile/layout/signoff_10t_lvs_final/gf180_10t_dualread_klayout.cir
+.include /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice nfet_03v3_t
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice pfet_03v3_t
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice noise_corner
+.temp 25
+Vvdd vdd 0 3.3
+Vbl bl 0 0
+Vbr br 0 3.3
+Vwl wl 0 PULSE(3.3 0 400p 20p 20p 10n 20n)
+Vrwl0 rwl0 0 PULSE(0 3.3 1n 20p 20p 2n 4n)
+Vrwl1 rwl1 0 PULSE(0 3.3 1n 20p 20p 2n 4n)
+Cbl0 rbl0 0 20f IC=3.3
+Cbl1 rbl1 0 20f IC=3.3
+Xcell bl br rbl0 rbl1 rwl0 rwl1 vdd 0 wl gf180_sram10t_2r
+.control
+set noaskquit
+tran 10p 4n uic
+meas tran rbl0_q0 find v(rbl0) at=2.5n
+meas tran rbl1_q0 find v(rbl1) at=2.5n
+wrdata /home/srimanth/cache_tile/layout/extracted_q0_waveforms.dat time v(rbl0) v(rbl1)
+quit
+.endc
+.end

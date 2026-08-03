@@ -1,0 +1,416 @@
+
+Magic 8.3 revision 638 - Compiled on Mon Apr 27 12:26:02 PDT 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=1048576]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology gf180mcuD ...
+10 Magic internal units = 1 Lambda
+Input style import: scaleFactor=10, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    obsactive mvobsactive filldiff fillpoly m1hole obsm1 fillm1 obsv1 m2hole obsm2 fillm2 obsv2 m3hole obsm3 fillm3 m4hole obsm4 fillm4 m5hole obsm5 fillm5 glass fillblock lvstext obscomment 
+Scaled tech values by 10 / 1 to match internal grid scaling
+Loading gf180mcuD Device Generator Menu ...
+Loading "/home/srimanth/cache_tile/layout/build_gf180_10t_floorplan.tcl" from command line.
+Could not find file 'gf180mcuD.tech' in any of these directories:
+         . $CAD_ROOT/magic/sys $CAD_ROOT/magic/sys/current
+No such option "-new".
+Cell gf180_10t_dualread_layout couldn't be read
+No such file or directory
+Creating new cell
+Warning:  snap setting is also changing units.  This usage is deprecated
+and may be removed in the future.  Use "units" to change units, and
+change units before setting snap to keep this message from appearing.
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.220 x 0.160   ( 0.000,  0.000), ( 0.220,  0.160)  0.035     
+lambda:     4.40 x 3.20    (  0.00,  0.00 ), (  4.40,  3.20 )  14.08     
+internal:     44 x 32      (     0,  0    ), (    44,  32   )  1408      
+Unrecognized layer: boundary
+Layer names are:
+    deepnwell or dnw or dnwell
+    isosub or isosubstrate
+    nw or nwell
+    pw or pwell
+    obswell
+    rnw or rnwell
+    npn or pbase
+    nbase or pnp
+    nfet or nmos or ntransistor
+    pfet or pmos or ptransistor
+    nnfet or nnmos or nntransistor
+    mvnfet or mvnmos or mvntransistor
+    mvpfet or mvpmos or mvptransistor
+    hvnfet or hvnmos or hvntransistor
+    hvpfet or hvpmos or hvptransistor
+    mvnnfet or mvnnmos or mvnntransistor
+    ndif or ndiff or ndiffusion
+    pdif or pdiff or pdiffusion
+    mvndif or mvndiff or mvndiffusion
+    mvpdif or mvpdiff or mvpdiffusion
+    ndc or ndcontact or ndiffc
+    pdc or pdcontact or pdiffc
+    mvndc or mvndcontact or mvndiffc
+    mvpdc or mvpdcontact or mvpdiffc
+    ppd or ppdiff or psd or psubdiff or psubstratepdiff
+    nnd or nndiff or nsd or nsubdiff or nsubstratendiff
+    mvppd or mvppdiff or mvpsd or mvpsubdiff or mvpsubstratepdiff
+    mvnnd or mvnndiff or mvnsd or mvnsubdiff or mvnsubstratendiff
+    psc or psubdiffcont or psubstratepcontact
+    nsc or nsubdiffcont or nsubstratencontact
+    mvpsc or mvpsubdiffcont or mvpsubstratepcontact
+    mvnsc or mvnsubdiffcont or mvnsubstratencontact
+    ldndif or ldndiff or ldndiffusion
+    ldpdif or ldpdiff or ldpdiffusion
+    ldndc or ldndcontact or ldndiffc
+    ldpdc or ldpdcontact or ldpdiffc
+    obsactive
+    mvobsactive
+    srammvnfet
+    srammvpfet
+    srammvndiff
+    srammvpdiff
+    srammvndc
+    srammvpdc
+    sramnfet
+    srampfet
+    sramndiff
+    srampdiff
+    sramndc
+    srampdc
+    nvar or nvaract or nvaractor
+    pvar or pvaract or pvaractor
+    mvnvar or mvnvaract or mvnvaractor
+    mvpvar or mvpvaract or mvpvaractor
+    ncap or nmoscap
+    pcap or pmoscap
+    mvncap or mvnmoscap
+    mvpcap or mvpmoscap
+    p or poly or polysilicon
+    pc or pcontact or polyc or polycontact or polycut
+    npolyres or npres or rnp
+    ppolyres or ppres or rpp
+    npolysilicide or nspres or nsresistor or rnps
+    ppolysilicide or pspres or psresistor or rpps
+    efuse
+    hires or nhighres or nhires
+    mvhires or mvnhighres or mvnhires
+    ndiffres or rdn or rnd or rndiff
+    pdiffres or rdp or rpd or rpdiff
+    ndiffsilicide or rdns or rndiffs or rnds
+    pdiffsilicide or rdps or rpdiffs or rpds
+    mvndiffres or mvrdn or mvrnd or mvrndiff
+    mvpdiffres or mvrdp or mvrpd or mvrpdiff
+    mvndiffsilicide or mvrdns or mvrndiffs or mvrnds
+    mvpdiffsilicide or mvrdps or mvrpdiffs or mvrpds
+    schottky or skdi
+    schottkyc or skdic
+    pdi or pdiode
+    ndi or ndiode
+    nndi or nndiode
+    pdic or pdiodec
+    ndic or ndiodec
+    nndic or nndiodec
+    mvpdi or mvpdiode
+    mvndi or mvndiode
+    mvnndi or mvnndiode
+    mvpdic or mvpdiodec
+    mvndic or mvndiodec
+    mvnndic or mvnndiodec
+    filldiff
+    fillpoly
+    m1 or met1 or metal1
+    rm1 or rmet1 or rmetal1
+    m1hole
+    m2c or m2contact or m2cut or v or v1 or via or via1
+    obsm1
+    fillm1
+    obsv1
+    padl
+    m2 or met2 or metal2
+    rm2 or rmet2 or rmetal2
+    m2hole
+    m3c or m3contact or m3cut or v2 or via2
+    obsm2
+    fillm2
+    obsv2
+    capm or mim or mimcap
+    capmc or mimcapc or mimcapcontact or mimcc
+    m3 or met3 or metal3
+    rm3 or rmet3 or rmetal3
+    m3hole
+    obsm3
+    fillm3
+    v3 or via3
+    m4 or met4 or metal4
+    rm4 or rmet4 or rmetal4
+    m4hole
+    obsm4
+    fillm4
+    v4 or via4
+    m5 or met5 or metal5
+    rm5 or rmet5 or rmetal5
+    m5hole
+    obsm5
+    fillm5
+    glass
+    fillblock
+    lvstext
+    comment
+    obscomment
+    mag or magnet
+    f or fence
+    r or rotate
+    $
+    *
+    errors
+    labels
+    subcell
+    connect
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.200 x 0.060   ( 0.010,  0.090), ( 0.210,  0.150)  0.012     
+lambda:     4.00 x 1.20    (  0.20,  1.80 ), (  4.20,  3.00 )  4.80      
+internal:     40 x 12      (     2,  18   ), (    42,  30   )  480       
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.060 x 0.020   ( 0.025,  0.110), ( 0.085,  0.130)  0.001     
+lambda:     1.20 x 0.40    (  0.50,  2.20 ), (  1.70,  2.60 )  0.48      
+internal:     12 x 4       (     5,  22   ), (    17,  26   )  48        
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.060 x 0.020   ( 0.135,  0.110), ( 0.195,  0.130)  0.001     
+lambda:     1.20 x 0.40    (  2.70,  2.20 ), (  3.90,  2.60 )  0.48      
+internal:     12 x 4       (    27,  22   ), (    39,  26   )  48        
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.060 x 0.020   ( 0.025,  0.030), ( 0.085,  0.050)  0.001     
+lambda:     1.20 x 0.40    (  0.50,  0.60 ), (  1.70,  1.00 )  0.48      
+internal:     12 x 4       (     5,  6    ), (    17,  10   )  48        
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.060 x 0.020   ( 0.135,  0.030), ( 0.195,  0.050)  0.001     
+lambda:     1.20 x 0.40    (  2.70,  0.60 ), (  3.90,  1.00 )  0.48      
+internal:     12 x 4       (    27,  6    ), (    39,  10   )  48        
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.030 x 0.020   ( 0.090,  0.065), ( 0.120,  0.085)  0.001     
+lambda:     0.60 x 0.40    (  1.80,  1.30 ), (  2.40,  1.70 )  0.24      
+internal:      6 x 4       (    18,  13   ), (    24,  17   )  24        
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.030 x 0.020   ( 0.090,  0.015), ( 0.120,  0.035)  0.001     
+lambda:     0.60 x 0.40    (  1.80,  0.30 ), (  2.40,  0.70 )  0.24      
+internal:      6 x 4       (    18,  3    ), (    24,  7    )  24        
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.015 x 0.020   ( 0.200,  0.075), ( 0.215,  0.095)  0.000     
+lambda:     0.30 x 0.40    (  4.00,  1.50 ), (  4.30,  1.90 )  0.12      
+internal:      3 x 4       (    40,  15   ), (    43,  19   )  12        
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.015 x 0.020   ( 0.200,  0.045), ( 0.215,  0.065)  0.000     
+lambda:     0.30 x 0.40    (  4.00,  0.90 ), (  4.30,  1.30 )  0.12      
+internal:      3 x 4       (    40,  9    ), (    43,  13   )  12        
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.015 x 0.020   ( 0.200,  0.015), ( 0.215,  0.035)  0.000     
+lambda:     0.30 x 0.40    (  4.00,  0.30 ), (  4.30,  0.70 )  0.12      
+internal:      3 x 4       (    40,  3    ), (    43,  7    )  12        
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.015 x 0.020   ( 0.170,  0.075), ( 0.185,  0.095)  0.000     
+lambda:     0.30 x 0.40    (  3.40,  1.50 ), (  3.70,  1.90 )  0.12      
+internal:      3 x 4       (    34,  15   ), (    37,  19   )  12        
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.015 x 0.020   ( 0.170,  0.045), ( 0.185,  0.065)  0.000     
+lambda:     0.30 x 0.40    (  3.40,  0.90 ), (  3.70,  1.30 )  0.12      
+internal:      3 x 4       (    34,  9    ), (    37,  13   )  12        
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.015 x 0.020   ( 0.170,  0.015), ( 0.185,  0.035)  0.000     
+lambda:     0.30 x 0.40    (  3.40,  0.30 ), (  3.70,  0.70 )  0.12      
+internal:      3 x 4       (    34,  3    ), (    37,  7    )  12        
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.005 x 0.040   ( 0.045,  0.100), ( 0.050,  0.140)  0.000     
+lambda:     0.10 x 0.80    (  0.90,  2.00 ), (  1.00,  2.80 )  0.08      
+internal:      1 x 8       (     9,  20   ), (    10,  28   )  8         
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.005 x 0.040   ( 0.065,  0.100), ( 0.070,  0.140)  0.000     
+lambda:     0.10 x 0.80    (  1.30,  2.00 ), (  1.40,  2.80 )  0.08      
+internal:      1 x 8       (    13,  20   ), (    14,  28   )  8         
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.005 x 0.040   ( 0.155,  0.100), ( 0.160,  0.140)  0.000     
+lambda:     0.10 x 0.80    (  3.10,  2.00 ), (  3.20,  2.80 )  0.08      
+internal:      1 x 8       (    31,  20   ), (    32,  28   )  8         
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.005 x 0.040   ( 0.175,  0.100), ( 0.180,  0.140)  0.000     
+lambda:     0.10 x 0.80    (  3.50,  2.00 ), (  3.60,  2.80 )  0.08      
+internal:      1 x 8       (    35,  20   ), (    36,  28   )  8         
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.005 x 0.090   ( 0.095,  0.005), ( 0.100,  0.095)  0.000     
+lambda:     0.10 x 1.80    (  1.90,  0.10 ), (  2.00,  1.90 )  0.18      
+internal:      1 x 18      (    19,  1    ), (    20,  19   )  18        
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.005 x 0.090   ( 0.110,  0.005), ( 0.115,  0.095)  0.000     
+lambda:     0.10 x 1.80    (  2.20,  0.10 ), (  2.30,  1.90 )  0.18      
+internal:      1 x 18      (    22,  1    ), (    23,  19   )  18        
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.005 x 0.095   ( 0.165,  0.005), ( 0.170,  0.100)  0.000     
+lambda:     0.10 x 1.90    (  3.30,  0.10 ), (  3.40,  2.00 )  0.19      
+internal:      1 x 19      (    33,  1    ), (    34,  20   )  19        
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.005 x 0.095   ( 0.195,  0.005), ( 0.200,  0.100)  0.000     
+lambda:     0.10 x 1.90    (  3.90,  0.10 ), (  4.00,  2.00 )  0.19      
+internal:      1 x 19      (    39,  1    ), (    40,  20   )  19        
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.200 x 0.010   ( 0.010,  0.145), ( 0.210,  0.155)  0.002     
+lambda:     4.00 x 0.20    (  0.20,  2.90 ), (  4.20,  3.10 )  0.80      
+internal:     40 x 2       (     2,  29   ), (    42,  31   )  80        
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.200 x 0.010   ( 0.010,  0.005), ( 0.210,  0.015)  0.002     
+lambda:     4.00 x 0.20    (  0.20,  0.10 ), (  4.20,  0.30 )  0.80      
+internal:     40 x 2       (     2,  1    ), (    42,  3    )  80        
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.015 x 0.010   ( 0.005,  0.110), ( 0.020,  0.120)  0.000     
+lambda:     0.30 x 0.20    (  0.10,  2.20 ), (  0.40,  2.40 )  0.06      
+internal:      3 x 2       (     1,  22   ), (     4,  24   )  6         
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.015 x 0.010   ( 0.005,  0.030), ( 0.020,  0.040)  0.000     
+lambda:     0.30 x 0.20    (  0.10,  0.60 ), (  0.40,  0.80 )  0.06      
+internal:      3 x 2       (     1,  6    ), (     4,  8    )  6         
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.010 x 0.010   ( 0.205,  0.100), ( 0.215,  0.110)  0.000     
+lambda:     0.20 x 0.20    (  4.10,  2.00 ), (  4.30,  2.20 )  0.04      
+internal:      2 x 2       (    41,  20   ), (    43,  22   )  4         
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.010 x 0.010   ( 0.205,  0.070), ( 0.215,  0.080)  0.000     
+lambda:     0.20 x 0.20    (  4.10,  1.40 ), (  4.30,  1.60 )  0.04      
+internal:      2 x 2       (    41,  14   ), (    43,  16   )  4         
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.010 x 0.010   ( 0.205,  0.040), ( 0.215,  0.050)  0.000     
+lambda:     0.20 x 0.20    (  4.10,  0.80 ), (  4.30,  1.00 )  0.04      
+internal:      2 x 2       (    41,  8    ), (    43,  10   )  4         
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.020 x 0.010   ( 0.010,  0.145), ( 0.030,  0.155)  0.000     
+lambda:     0.40 x 0.20    (  0.20,  2.90 ), (  0.60,  3.10 )  0.08      
+internal:      4 x 2       (     2,  29   ), (     6,  31   )  8         
+Exactly one label may be present under the cursor box.
+Use "port <name> ..." to specify a unique port.
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.020 x 0.010   ( 0.010,  0.005), ( 0.030,  0.015)  0.000     
+lambda:     0.40 x 0.20    (  0.20,  0.10 ), (  0.60,  0.30 )  0.08      
+internal:      4 x 2       (     2,  1    ), (     6,  3    )  8         
+Exactly one label may be present under the cursor box.
+Use "port <name> ..." to specify a unique port.
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.015 x 0.010   ( 0.005,  0.110), ( 0.020,  0.120)  0.000     
+lambda:     0.30 x 0.20    (  0.10,  2.20 ), (  0.40,  2.40 )  0.06      
+internal:      3 x 2       (     1,  22   ), (     4,  24   )  6         
+Exactly one label may be present under the cursor box.
+Use "port <name> ..." to specify a unique port.
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.015 x 0.010   ( 0.005,  0.030), ( 0.020,  0.040)  0.000     
+lambda:     0.30 x 0.20    (  0.10,  0.60 ), (  0.40,  0.80 )  0.06      
+internal:      3 x 2       (     1,  6    ), (     4,  8    )  6         
+Exactly one label may be present under the cursor box.
+Use "port <name> ..." to specify a unique port.
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.030 x 0.020   ( 0.090,  0.065), ( 0.120,  0.085)  0.001     
+lambda:     0.60 x 0.40    (  1.80,  1.30 ), (  2.40,  1.70 )  0.24      
+internal:      6 x 4       (    18,  13   ), (    24,  17   )  24        
+Exactly one label may be present under the cursor box.
+Use "port <name> ..." to specify a unique port.
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.010 x 0.010   ( 0.205,  0.100), ( 0.215,  0.110)  0.000     
+lambda:     0.20 x 0.20    (  4.10,  2.00 ), (  4.30,  2.20 )  0.04      
+internal:      2 x 2       (    41,  20   ), (    43,  22   )  4         
+Exactly one label may be present under the cursor box.
+Use "port <name> ..." to specify a unique port.
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.010 x 0.010   ( 0.205,  0.070), ( 0.215,  0.080)  0.000     
+lambda:     0.20 x 0.20    (  4.10,  1.40 ), (  4.30,  1.60 )  0.04      
+internal:      2 x 2       (    41,  14   ), (    43,  16   )  4         
+Exactly one label may be present under the cursor box.
+Use "port <name> ..." to specify a unique port.
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.010 x 0.010   ( 0.205,  0.040), ( 0.215,  0.050)  0.000     
+lambda:     0.20 x 0.20    (  4.10,  0.80 ), (  4.30,  1.00 )  0.04      
+internal:      2 x 2       (    41,  8    ), (    43,  10   )  4         
+Exactly one label may be present under the cursor box.
+Use "port <name> ..." to specify a unique port.
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.015 x 0.020   ( 0.170,  0.075), ( 0.185,  0.095)  0.000     
+lambda:     0.30 x 0.40    (  3.40,  1.50 ), (  3.70,  1.90 )  0.12      
+internal:      3 x 4       (    34,  15   ), (    37,  19   )  12        
+Exactly one label may be present under the cursor box.
+Use "port <name> ..." to specify a unique port.
+   Generating output for cell gf180_10t_dualread_layout

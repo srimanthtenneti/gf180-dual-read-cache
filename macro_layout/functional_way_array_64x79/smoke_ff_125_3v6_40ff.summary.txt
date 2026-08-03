@@ -1,0 +1,10 @@
+case=smoke_ff_125_3v6_40ff
+returncode=0
+elapsed_s=98.288
+checks=158
+passed=158
+failed=0
+sense_groups=2
+required_margin_v=0.216000
+minimum_margin_v=1.3151410000000001
+overall_pass=True

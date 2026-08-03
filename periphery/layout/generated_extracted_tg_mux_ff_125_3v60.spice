@@ -1,0 +1,30 @@
+.title extracted TG mux ff_125_3v60
+.include /home/srimanth/cache_tile/periphery/layout/signoff_tg_mux_lvs_r1/gf180_tg_way_mux_bit.cir
+.include /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice nfet_03v3_f
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice pfet_03v3_f
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice noise_corner
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice fets_mm
+.temp 125
+Vvdd vdd 0 3.6
+Vd0 d0 0 PULSE(0 3.6 1n 20p 20p 1n 4n)
+Vd1 d1 0 0
+Vd2 d2 0 0
+Vd3 d3 0 0
+Vh0 h0 0 3.6
+Vh0n h0n 0 0
+Vh1 h1 0 0
+Vh1n h1n 0 3.6
+Vh2 h2 0 0
+Vh2n h2n 0 3.6
+Vh3 h3 0 0
+Vh3n h3n 0 3.6
+Xdut d0 d1 d2 d3 h0 h0n h1 h1n h2 h2n h3 h3n q vdd 0 gf180_tg_way_mux_bit
+Cq q 0 20f
+.control
+set noaskquit
+tran 0.5p 2n
+meas tran delay trig v(d0) val=1.8 rise=1 targ v(q) val=1.8 rise=1
+quit
+.endc
+.end

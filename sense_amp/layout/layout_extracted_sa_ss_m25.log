@@ -1,0 +1,18 @@
+
+Note: Compatibility modes selected: hs a
+
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Circuit: GF180 LVS-extracted latch SA: SS -25C 3.3V
+
+Doing analysis at TEMP = -25.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+
+No. of Data Rows : 3220
+sen50               =  1.010000e-09
+q1_valid            =  1.303649e-09
+q1_delay            =  2.936490e-10 targ=  1.303649e-09 trig=  1.010000e-09
+q0_value            =  1.180665e-04
+ngspice-42 done

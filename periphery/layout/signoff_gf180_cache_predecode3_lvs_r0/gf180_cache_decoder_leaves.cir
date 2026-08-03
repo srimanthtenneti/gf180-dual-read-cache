@@ -1,0 +1,12 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 03/08/2026 08:48
+
+.SUBCKT gf180_cache_predecode3 a b c pre vdd vss
+M$1 vdd b \$4 vdd pfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$3 vdd \$4 pre vdd pfet_03v3 L=0.28U W=8U AS=2.44P AD=2.44P PS=12.44U PD=12.44U
+M$7 vdd c \$4 vdd pfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$9 vdd a \$4 vdd pfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$11 \$6 a \$4 vss nfet_03v3 L=0.28U W=3U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+M$14 vss c \$8 vss nfet_03v3 L=0.28U W=3U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+M$17 vss \$4 pre vss nfet_03v3 L=0.28U W=4U AS=1.4P AD=1.4P PS=7.4U PD=7.4U
+M$19 \$8 b \$6 vss nfet_03v3 L=0.28U W=3U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+.ENDS gf180_cache_predecode3

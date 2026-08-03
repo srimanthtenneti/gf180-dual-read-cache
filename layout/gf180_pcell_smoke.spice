@@ -1,0 +1,10 @@
+* NGSPICE file created from gf180_pcell_smoke.ext - technology: gf180mcuD
+
+.subckt nfet_03v3_ECN4ZK VSUBS
+X0 a_50_n70# a_n50_n162# a_n138_n70# VSUBS nfet_03v3 ad=0.308p pd=2.28u as=0.308p ps=2.28u w=0.7u l=0.5u
+.ends
+
+.subckt gf180_pcell_smoke
+XMN0 VSUBS nfet_03v3_ECN4ZK
+.ends
+

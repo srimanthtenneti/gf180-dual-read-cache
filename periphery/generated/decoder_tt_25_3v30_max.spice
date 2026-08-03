@@ -1,0 +1,28 @@
+.title custom GF180 cache decoder tt_25_3v30 maxRC
+.include /home/srimanth/cache_tile/periphery/spice/gf180_3v3_decoder_critical_path.spice
+.include /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice nfet_03v3_t
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice pfet_03v3_t
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice noise_corner
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice fets_mm
+.temp 25
+
+Vvdd vdd 0 3.3
+Vtile tile_en 0 3.3
+Vaddr addr 0 PULSE(0 3.3 1n 20p 20p 3n 8n)
+Vaddrb addr_b 0 PULSE(3.3 0 1n 20p 20p 3n 8n)
+Xdut addr addr_b tile_en rwl_far vdd 0 cache_decoder_selected_path RWL_R=231.312704 RWL_C=36.223040000000005f
+
+.control
+set noaskquit
+tran 1p 4n
+meas tran addr50 when v(addr)=1.65 rise=1
+meas tran rwl50 when v(rwl_far)=1.65 rise=1
+meas tran decoder_delay trig v(addr) val=1.65 rise=1 targ v(rwl_far) val=1.65 rise=1
+meas tran rwl10 when v(rwl_far)=0.33 rise=1
+meas tran rwl90 when v(rwl_far)=2.9699999999999998 rise=1
+meas tran rwl_slew trig v(rwl_far) val=0.33 rise=1 targ v(rwl_far) val=2.9699999999999998 rise=1
+wrdata /home/srimanth/cache_tile/periphery/results/decoder_tt_25_3v30_max.dat time v(addr) v(xdut.pre_sel) v(xdut.final_n) v(rwl_far)
+quit
+.endc
+.end

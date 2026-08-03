@@ -1,0 +1,62 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 03/08/2026 08:57
+
+.SUBCKT gf180_cache_decoder16_seg1 a0 a0b a1 a1b a2 a2b a3 a3b a4 a5b rwl16
++ rwl17 rwl18 rwl19 rwl20 rwl21 rwl22 rwl23 rwl24 rwl25 rwl26 rwl27 rwl28 rwl29
++ rwl30 rwl31 tile_en vdd vss
+X$1 vss vdd \$14 a3b a4 a5b gf180_cache_predecode3
+X$2 vss vdd \$89 a3 a4 a5b gf180_cache_predecode3
+X$3 vss vdd \$41 a0 a1b a2b gf180_cache_predecode3
+X$4 vss vdd rwl20 \$14 \$60 tile_en gf180_cache_row_driver
+X$5 vss vdd rwl16 \$14 \$13 tile_en gf180_cache_row_driver
+X$6 vss vdd rwl17 \$14 \$41 tile_en gf180_cache_row_driver
+X$7 vss vdd rwl18 \$14 \$49 tile_en gf180_cache_row_driver
+X$8 vss vdd rwl19 \$14 \$55 tile_en gf180_cache_row_driver
+X$9 vss vdd rwl21 \$14 \$73 tile_en gf180_cache_row_driver
+X$10 vss vdd rwl22 \$14 \$78 tile_en gf180_cache_row_driver
+X$11 vss vdd rwl23 \$14 \$82 tile_en gf180_cache_row_driver
+X$12 vss vdd rwl24 \$89 \$13 tile_en gf180_cache_row_driver
+X$13 vss vdd rwl25 \$89 \$41 tile_en gf180_cache_row_driver
+X$14 vss vdd rwl26 \$89 \$49 tile_en gf180_cache_row_driver
+X$15 vss vdd rwl27 \$89 \$55 tile_en gf180_cache_row_driver
+X$16 vss vdd rwl28 \$89 \$60 tile_en gf180_cache_row_driver
+X$17 vss vdd rwl29 \$89 \$73 tile_en gf180_cache_row_driver
+X$18 vss vdd rwl30 \$89 \$78 tile_en gf180_cache_row_driver
+X$19 vss vdd rwl31 \$89 \$82 tile_en gf180_cache_row_driver
+X$20 vss vdd \$13 a0b a1b a2b gf180_cache_predecode3
+X$21 vss vdd \$49 a0b a1 a2b gf180_cache_predecode3
+X$22 vss vdd \$55 a0 a1 a2b gf180_cache_predecode3
+X$23 vss vdd \$60 a0b a1b a2 gf180_cache_predecode3
+X$24 vss vdd \$73 a0 a1b a2 gf180_cache_predecode3
+X$25 vss vdd \$78 a0b a1 a2 gf180_cache_predecode3
+X$26 vss vdd \$82 a0 a1 a2 gf180_cache_predecode3
+.ENDS gf180_cache_decoder16_seg1
+
+.SUBCKT gf180_cache_row_driver vss vdd rwl p0 p1 tile_en
+M$1 vdd tile_en \$4 vdd pfet_03v3 L=0.28U W=2.5U AS=1.1P AD=1.1P PS=5.88U
++ PD=5.88U
+M$2 vdd p0 \$4 vdd pfet_03v3 L=0.28U W=2.5U AS=1.1P AD=1.1P PS=5.88U PD=5.88U
+M$3 vdd p1 \$4 vdd pfet_03v3 L=0.28U W=2.5U AS=1.1P AD=1.1P PS=5.88U PD=5.88U
+M$4 vdd \$10 \$11 vdd pfet_03v3 L=0.28U W=14U AS=4P AD=4P PS=20U PD=20U
+M$11 vdd \$11 rwl vdd pfet_03v3 L=0.28U W=44U AS=11.8P AD=11.8P PS=57.8U
++ PD=57.8U
+M$33 vdd \$4 \$10 vdd pfet_03v3 L=0.28U W=4U AS=1.4P AD=1.4P PS=7.4U PD=7.4U
+M$35 vss \$11 rwl vss nfet_03v3 L=0.28U W=22U AS=6.08P AD=6.08P PS=30.08U
++ PD=30.08U
+M$46 vss \$4 \$10 vss nfet_03v3 L=0.28U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+M$47 vss \$10 \$11 vss nfet_03v3 L=0.28U W=7U AS=2.135P AD=2.135P PS=11.19U
++ PD=11.19U
+M$51 \$6 p0 \$4 vss nfet_03v3 L=0.28U W=4U AS=1.4P AD=1.4P PS=7.4U PD=7.4U
+M$53 \$8 p1 \$6 vss nfet_03v3 L=0.28U W=4U AS=1.4P AD=1.4P PS=7.4U PD=7.4U
+M$55 vss tile_en \$8 vss nfet_03v3 L=0.28U W=4U AS=1.4P AD=1.4P PS=7.4U PD=7.4U
+.ENDS gf180_cache_row_driver
+
+.SUBCKT gf180_cache_predecode3 vss vdd pre a b c
+M$1 vdd b \$4 vdd pfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$3 vdd \$4 pre vdd pfet_03v3 L=0.28U W=8U AS=2.44P AD=2.44P PS=12.44U PD=12.44U
+M$7 vdd c \$4 vdd pfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$9 vdd a \$4 vdd pfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$11 \$6 a \$4 vss nfet_03v3 L=0.28U W=3U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+M$14 vss c \$8 vss nfet_03v3 L=0.28U W=3U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+M$17 vss \$4 pre vss nfet_03v3 L=0.28U W=4U AS=1.4P AD=1.4P PS=7.4U PD=7.4U
+M$19 \$8 b \$6 vss nfet_03v3 L=0.28U W=3U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+.ENDS gf180_cache_predecode3

@@ -1,0 +1,20 @@
+* Custom 3.3 V SRAM precharge and differential write-driver primitives.
+.include /home/srimanth/cache_tile/periphery/spice/gf180_3v3_decoder_critical_path.spice
+
+.subckt cache_rbl_precharge precharge_n rbl vdd vss
+Mpch rbl precharge_n vdd vdd pfet_03v3 L=0.28u W=12u
+.ends cache_rbl_precharge
+
+.subckt cache_tristate_inv a en en_b z vdd vss WN=10u WP=20u
+Mp_en pnode en_b vdd vdd pfet_03v3 L=0.28u W={WP}
+Mp_data z a pnode vdd pfet_03v3 L=0.28u W={WP}
+Mn_data z a nnode vss nfet_03v3 L=0.28u W={WN}
+Mn_en nnode en vss vss nfet_03v3 L=0.28u W={WN}
+.ends cache_tristate_inv
+
+.subckt cache_write_driver d write_en write_en_b bl br vdd vss
+* D-bar generation is local and sized for the large output-device gates.
+Xdbar d d_b vdd vss cache_inv WN=5u WP=10u
+Xbl d_b write_en write_en_b bl vdd vss cache_tristate_inv WN=10u WP=20u
+Xbr d write_en write_en_b br vdd vss cache_tristate_inv WN=10u WP=20u
+.ends cache_write_driver

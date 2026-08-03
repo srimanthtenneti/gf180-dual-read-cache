@@ -1,0 +1,36 @@
+{
+  "abutment_2x2_drc_clean": true,
+  "area_reduction_percent": 86.91667841533906,
+  "baseline_area_um2": 496.51,
+  "cell_um": {
+    "area": 64.96,
+    "height": 9.28,
+    "width": 7.0
+  },
+  "device_count": 10,
+  "drc_clean": true,
+  "hierarchical_vss_advisory": true,
+  "lvs_match": true,
+  "ports": [
+    "bl",
+    "br",
+    "rbl0",
+    "rbl1",
+    "rwl0",
+    "rwl1",
+    "vdd",
+    "vss",
+    "wl"
+  ],
+  "top": "gf180_sram10t_2r_compact",
+  "tt_3v3_25c_read_volts": {
+    "q0": [
+      3.159966,
+      3.159966
+    ],
+    "q1": [
+      0.00083977,
+      0.0008397707
+    ]
+  }
+}

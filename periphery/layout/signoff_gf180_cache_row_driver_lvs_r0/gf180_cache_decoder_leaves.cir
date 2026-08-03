@@ -1,0 +1,20 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 03/08/2026 08:48
+
+.SUBCKT gf180_cache_row_driver p0 p1 rwl tile_en vdd vss
+M$1 vdd tile_en \$4 vdd pfet_03v3 L=0.28U W=2.5U AS=1.1P AD=1.1P PS=5.88U
++ PD=5.88U
+M$2 vdd p0 \$4 vdd pfet_03v3 L=0.28U W=2.5U AS=1.1P AD=1.1P PS=5.88U PD=5.88U
+M$3 vdd p1 \$4 vdd pfet_03v3 L=0.28U W=2.5U AS=1.1P AD=1.1P PS=5.88U PD=5.88U
+M$4 vdd \$10 \$11 vdd pfet_03v3 L=0.28U W=14U AS=4P AD=4P PS=20U PD=20U
+M$11 vdd \$11 rwl vdd pfet_03v3 L=0.28U W=44U AS=11.8P AD=11.8P PS=57.8U
++ PD=57.8U
+M$33 vdd \$4 \$10 vdd pfet_03v3 L=0.28U W=4U AS=1.4P AD=1.4P PS=7.4U PD=7.4U
+M$35 vss \$11 rwl vss nfet_03v3 L=0.28U W=22U AS=6.08P AD=6.08P PS=30.08U
++ PD=30.08U
+M$46 vss \$4 \$10 vss nfet_03v3 L=0.28U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+M$47 vss \$10 \$11 vss nfet_03v3 L=0.28U W=7U AS=2.135P AD=2.135P PS=11.19U
++ PD=11.19U
+M$51 \$6 p0 \$4 vss nfet_03v3 L=0.28U W=4U AS=1.4P AD=1.4P PS=7.4U PD=7.4U
+M$53 \$8 p1 \$6 vss nfet_03v3 L=0.28U W=4U AS=1.4P AD=1.4P PS=7.4U PD=7.4U
+M$55 vss tile_en \$8 vss nfet_03v3 L=0.28U W=4U AS=1.4P AD=1.4P PS=7.4U PD=7.4U
+.ENDS gf180_cache_row_driver

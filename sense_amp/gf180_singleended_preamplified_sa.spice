@@ -1,0 +1,47 @@
+* GF180MCU 3.3 V preamplified StrongARM sense amplifier.
+*
+* PRE_EN first enables two symmetric current-mirror preamplifiers.  They turn
+* the small single-ended RBL-to-RBL_REF difference into differential PA/PB.
+* SEN then clocks a StrongARM latch for fast rail-to-rail regeneration.
+* Deassert PRE_EN after the decision to remove static preamplifier current.
+* DOUT=1 when RBL<RBL_REF, matching stored Q=1 in the 10T cell.
+.subckt gf180_se_preamplified_sa rbl rbl_ref pre_en sen dout dout_b vdd vss
+
+* Forward preamplifier: PA rises when RBL > RBL_REF.
+Mpta tail_a pre_en vss vss nfet_03v3.0 W=0.60u L=0.28u
+Mpa0 na rbl     tail_a vss nfet_03v3.0 W=4.00u L=0.28u
+Mpa1 pa rbl_ref tail_a vss nfet_03v3.0 W=4.00u L=0.28u
+Mpla0 na na vdd vdd pfet_03v3.0 W=4.00u L=0.35u
+Mpla1 pa na vdd vdd pfet_03v3.0 W=4.00u L=0.35u
+
+* Complementary preamplifier: PB rises when RBL_REF > RBL.
+Mptb tail_b pre_en vss vss nfet_03v3.0 W=0.60u L=0.28u
+Mpb0 nb rbl_ref tail_b vss nfet_03v3.0 W=4.00u L=0.28u
+Mpb1 pb rbl     tail_b vss nfet_03v3.0 W=4.00u L=0.28u
+Mplb0 nb nb vdd vdd pfet_03v3.0 W=4.00u L=0.35u
+Mplb1 pb nb vdd vdd pfet_03v3.0 W=4.00u L=0.35u
+
+* StrongARM input and tail stage.
+Mtail tail sen vss vss nfet_03v3.0 W=8.00u L=0.28u
+Min_a p pa tail vss nfet_03v3.0 W=3.00u L=0.28u
+Min_b q pb tail vss nfet_03v3.0 W=3.00u L=0.28u
+
+* Regenerative latch.
+Mln_a out_a out_b p vss nfet_03v3.0 W=2.50u L=0.28u
+Mln_b out_b out_a q vss nfet_03v3.0 W=2.50u L=0.28u
+Mlp_a out_a out_b vdd vdd pfet_03v3.0 W=5.00u L=0.28u
+Mlp_b out_b out_a vdd vdd pfet_03v3.0 W=5.00u L=0.28u
+
+* Full dynamic-node reset while SEN=0.
+Mpre_p p     sen vdd vdd pfet_03v3.0 W=2.50u L=0.28u
+Mpre_q q     sen vdd vdd pfet_03v3.0 W=2.50u L=0.28u
+Mpre_a out_a sen vdd vdd pfet_03v3.0 W=2.50u L=0.28u
+Mpre_b out_b sen vdd vdd pfet_03v3.0 W=2.50u L=0.28u
+
+* Buffered outputs; precharge state maps to DOUT=DOUT_B=0.
+Moutn  dout   out_b vss vss nfet_03v3.0 W=4.00u L=0.28u
+Moutp  dout   out_b vdd vdd pfet_03v3.0 W=8.00u L=0.28u
+Moutbn dout_b out_a vss vss nfet_03v3.0 W=4.00u L=0.28u
+Moutbp dout_b out_a vdd vdd pfet_03v3.0 W=8.00u L=0.28u
+
+.ends gf180_se_preamplified_sa

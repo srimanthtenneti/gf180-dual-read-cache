@@ -1,0 +1,32 @@
+* GF180MCU 3.3 V StrongARM single-ended sense amplifier.
+*
+* RBL is compared against RBL_REF.  SEN=0 precharges all dynamic nodes;
+* SEN=1 evaluates and regenerates.  Buffered DOUT reproduces the stored Q:
+* DOUT=1 when the 10T read port discharges RBL below RBL_REF.
+.subckt gf180_se_strongarm_sa rbl rbl_ref sen dout dout_b vdd vss params: \
++ WTAIL=8u WIN=3u WLN=2.5u WLP=5u WPRE=2.5u WOUTN=2u WOUTP=4u LCH=0.28u
+
+* Clocked NMOS differential input stage.
+Mtail tail sen vss vss nfet_03v3.0 W={WTAIL} L={LCH}
+Min_d p rbl     tail vss nfet_03v3.0 W={WIN} L={LCH}
+Min_r q rbl_ref tail vss nfet_03v3.0 W={WIN} L={LCH}
+
+* Cross-coupled regenerative latch.  P/Q are the preamplifier nodes.
+Mln_d out_d out_r p vss nfet_03v3.0 W={WLN} L={LCH}
+Mln_r out_r out_d q vss nfet_03v3.0 W={WLN} L={LCH}
+Mlp_d out_d out_r vdd vdd pfet_03v3.0 W={WLP} L={LCH}
+Mlp_r out_r out_d vdd vdd pfet_03v3.0 W={WLP} L={LCH}
+
+* Full reset removes decision history before every comparison.
+Mpre_p p     sen vdd vdd pfet_03v3.0 W={WPRE} L={LCH}
+Mpre_q q     sen vdd vdd pfet_03v3.0 W={WPRE} L={LCH}
+Mpre_d out_d sen vdd vdd pfet_03v3.0 W={WPRE} L={LCH}
+Mpre_r out_r sen vdd vdd pfet_03v3.0 W={WPRE} L={LCH}
+
+* Static output buffers also suppress the precharge common-mode state.
+Moutn  dout   out_r vss vss nfet_03v3.0 W={WOUTN} L={LCH}
+Moutp  dout   out_r vdd vdd pfet_03v3.0 W={WOUTP} L={LCH}
+Moutbn dout_b out_d vss vss nfet_03v3.0 W={WOUTN} L={LCH}
+Moutbp dout_b out_d vdd vdd pfet_03v3.0 W={WOUTP} L={LCH}
+
+.ends gf180_se_strongarm_sa

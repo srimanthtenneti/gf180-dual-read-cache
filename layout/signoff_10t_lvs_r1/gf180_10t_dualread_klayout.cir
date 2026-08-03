@@ -1,0 +1,17 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 02/08/2026 08:29
+
+.SUBCKT gf180_sram10t_2r bl br q qb r0n r1n rbl0 rbl1 rwl0 rwl1 vdd vss wl
+M$1 vdd q qb vdd pfet_03v3 L=0.5U W=1.2U AS=0.528P AD=0.528P PS=3.28U PD=3.28U
+M$2 vdd qb q vdd pfet_03v3 L=0.5U W=1.2U AS=0.528P AD=0.528P PS=3.28U PD=3.28U
+M$3 vss q qb vss nfet_03v3 L=0.5U W=0.8U AS=0.352P AD=0.352P PS=2.48U PD=2.48U
+M$4 vss rwl0 r0n vss nfet_03v3 L=0.5U W=0.7U AS=0.308P AD=0.308P PS=2.28U
++ PD=2.28U
+M$5 bl wl q vss nfet_03v3 L=0.5U W=0.7U AS=0.308P AD=0.308P PS=2.28U PD=2.28U
+M$6 vss rwl1 r1n vss nfet_03v3 L=0.5U W=0.7U AS=0.308P AD=0.308P PS=2.28U
++ PD=2.28U
+M$7 br wl qb vss nfet_03v3 L=0.5U W=0.7U AS=0.308P AD=0.308P PS=2.28U PD=2.28U
+M$8 r0n q rbl0 vss nfet_03v3 L=0.5U W=0.7U AS=0.308P AD=0.308P PS=2.28U PD=2.28U
+M$9 vss qb q vss nfet_03v3 L=0.5U W=0.8U AS=0.352P AD=0.352P PS=2.48U PD=2.48U
+M$10 r1n q rbl1 vss nfet_03v3 L=0.5U W=0.7U AS=0.308P AD=0.308P PS=2.28U
++ PD=2.28U
+.ENDS gf180_sram10t_2r

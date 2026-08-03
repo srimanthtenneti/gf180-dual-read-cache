@@ -1,0 +1,12 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 02/08/2026 16:37
+
+.SUBCKT gf180_tg_way_mux_bit d0 d1 d2 d3 h0 h0n h1 h1n h2 h2n h3 h3n q vdd vss
+M$1 q h3n d3 vdd pfet_03v3 L=0.28U W=6U AS=1.92P AD=1.92P PS=9.92U PD=9.92U
+M$4 q h0n d0 vdd pfet_03v3 L=0.28U W=6U AS=1.92P AD=1.92P PS=9.92U PD=9.92U
+M$7 q h2n d2 vdd pfet_03v3 L=0.28U W=6U AS=1.92P AD=1.92P PS=9.92U PD=9.92U
+M$10 q h1n d1 vdd pfet_03v3 L=0.28U W=6U AS=1.92P AD=1.92P PS=9.92U PD=9.92U
+M$13 q h3 d3 vss nfet_03v3 L=0.28U W=3U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+M$16 q h0 d0 vss nfet_03v3 L=0.28U W=3U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+M$19 q h1 d1 vss nfet_03v3 L=0.28U W=3U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+M$22 q h2 d2 vss nfet_03v3 L=0.28U W=3U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+.ENDS gf180_tg_way_mux_bit

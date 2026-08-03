@@ -1,0 +1,8 @@
+* PVT-tracking reference branch for the single-ended 10T read port.
+* A 0.47um replica stack versus the bitcell's 0.70um read stack biases the
+* reference toward the discharged state, improving the high-temperature
+* stored-0 margin while retaining useful stored-1 margin.
+.subckt gf180_tracking_rbl_ref rbl_ref rwl vdd vss
+Mref_gate rbl_ref vdd nref vss nfet_03v3.0 W=0.47u L=0.50u
+Mref_sel  nref rwl vss vss nfet_03v3.0 W=0.47u L=0.50u
+.ends gf180_tracking_rbl_ref

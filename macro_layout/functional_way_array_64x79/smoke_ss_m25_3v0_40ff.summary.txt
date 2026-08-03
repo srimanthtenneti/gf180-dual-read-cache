@@ -1,0 +1,10 @@
+case=smoke_ss_m25_3v0_40ff
+returncode=0
+elapsed_s=95.227
+checks=158
+passed=158
+failed=0
+sense_groups=2
+required_margin_v=0.180000
+minimum_margin_v=0.9270130000000001
+overall_pass=True

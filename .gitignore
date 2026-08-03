@@ -1,0 +1,15 @@
+# Machine-local dependencies. Recreate these instead of committing binaries.
+.venv*/
+tools/
+
+# Python and editor caches.
+**/__pycache__/
+*.py[cod]
+*.swp
+*.swo
+.DS_Store
+
+# Simulator binary databases are large and tool-version-specific. Text logs,
+# generated SPICE decks, CSV summaries, and waveform .dat files remain tracked.
+*.raw
+

@@ -1,0 +1,5 @@
+corner,temperature_c,vdd_v,load_ff,data_to_q50_ps,pass
+ss_m25_3v00,-25,3.0,20,48.33502,True
+ss_m25_3v30,-25,3.3,20,43.68209,True
+tt_25_3v30,25,3.3,20,39.72495,True
+ff_125_3v60,125,3.6,20,36.90569,True

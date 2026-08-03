@@ -1,0 +1,11 @@
+* GF180 custom 3-input active-high predecoder leaf
+.SUBCKT gf180_cache_predecode3 a b c pre vdd vss
+Mn0 zn a n0 vss nfet_03v3 L=0.28u W=3u
+Mn1 n0 b n1 vss nfet_03v3 L=0.28u W=3u
+Mn2 n1 c vss vss nfet_03v3 L=0.28u W=3u
+Mp0 zn a vdd vdd pfet_03v3 L=0.28u W=2u
+Mp1 zn b vdd vdd pfet_03v3 L=0.28u W=2u
+Mp2 zn c vdd vdd pfet_03v3 L=0.28u W=2u
+Mn3 pre zn vss vss nfet_03v3 L=0.28u W=4u
+Mp3 pre zn vdd vdd pfet_03v3 L=0.28u W=8u
+.ENDS gf180_cache_predecode3

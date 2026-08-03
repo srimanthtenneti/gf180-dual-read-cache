@@ -1,0 +1,37 @@
+.title custom precharge and write driver ff_125_3v60
+.include /home/srimanth/cache_tile/periphery/spice/gf180_3v3_precharge_write.spice
+.include /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice nfet_03v3_f
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice pfet_03v3_f
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice noise_corner
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice fets_mm
+.temp 125
+
+Vvdd vdd 0 3.6
+Vpch pch_n 0 PULSE(3.6 0 1n 20p 20p 1n 4n)
+Xpch pch_n rbl vdd 0 cache_rbl_precharge
+Crbl rbl 0 40f
+Rinit rbl 0 1meg
+
+Vwe we 0 PULSE(0 3.6 1n 20p 20p 2n 5n)
+Vweb we_b 0 PULSE(3.6 0 1n 20p 20p 2n 5n)
+Vd d 0 PULSE(0 3.6 1.5n 20p 20p 1n 4n)
+Xwr d we we_b bl br vdd 0 cache_write_driver
+Cbl bl 0 40f
+Cbr br 0 40f
+
+.control
+set noaskquit
+tran 0.5p 3n
+meas tran pch50 when v(pch_n)=1.8 fall=1
+meas tran rbl90 when v(rbl)=3.24 rise=1
+meas tran precharge_delay trig v(pch_n) val=1.8 fall=1 targ v(rbl) val=3.24 rise=1
+meas tran d50 when v(d)=1.8 rise=1
+meas tran bl90 when v(bl)=3.24 rise=1
+meas tran br10 when v(br)=0.36000000000000004 fall=1
+meas tran write_bl_delay trig v(d) val=1.8 rise=1 targ v(bl) val=3.24 rise=1
+meas tran write_br_delay trig v(d) val=1.8 rise=1 targ v(br) val=0.36000000000000004 fall=1
+wrdata /home/srimanth/cache_tile/periphery/results/precharge_write_ff_125_3v60.dat time v(pch_n) v(rbl) v(we) v(d) v(bl) v(br)
+quit
+.endc
+.end

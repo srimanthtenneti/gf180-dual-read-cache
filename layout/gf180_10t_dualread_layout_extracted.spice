@@ -1,0 +1,14 @@
+* NGSPICE file created from gf180_10t_dualread_layout.ext - technology: gf180mcuD
+
+.subckt gf180_10t_dualread_layout
+X0 a_14_22# a_13_20# a_10_22# w_2_18# pfet_03v3 ad=0.3f pd=70n as=0.15f ps=35n w=20n l=5n
+X1 a_10_22# a_9_20# a_5_22# w_2_18# pfet_03v3 ad=0.15f pd=35n as=0.4f ps=80n w=20n l=5n
+X2 a_36_22# a_35_20# a_32_22# w_2_18# pfet_03v3 ad=0.3f pd=70n as=0.15f ps=35n w=20n l=5n
+X3 a_20_13# a_19_1# a_18_13# VSUBS nfet_03v3 ad=0.1f pd=30n as=0.1f ps=50n w=20n l=5n
+X4 a_34_3# a_33_1# a_27_6# VSUBS nfet_03v3 ad=0.95f pd=0.15u as=0.6f ps=100n w=20n l=5n
+X5 a_32_22# a_31_20# a_27_22# w_2_18# pfet_03v3 ad=0.15f pd=35n as=0.4f ps=80n w=20n l=5n
+X6 a_20_3# a_19_1# a_18_3# VSUBS nfet_03v3 ad=0.1f pd=30n as=0.1f ps=50n w=20n l=5n
+X7 a_23_3# a_22_1# a_20_3# VSUBS nfet_03v3 ad=0.1f pd=50n as=0.1f ps=30n w=20n l=5n
+X8 a_23_13# a_22_1# a_20_13# VSUBS nfet_03v3 ad=0.1f pd=50n as=0.1f ps=30n w=20n l=5n
+.ends
+

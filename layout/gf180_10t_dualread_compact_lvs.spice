@@ -1,0 +1,13 @@
+* GF180 3.3 V compact 10T dual-read SRAM bitcell reference
+.SUBCKT gf180_sram10t_2r_compact bl br rbl0 rbl1 rwl0 rwl1 vdd vss wl
+Mpu0 q   qb  vdd vdd pfet_03v3 L=0.50u W=1.20u
+Mpu1 qb  q   vdd vdd pfet_03v3 L=0.50u W=1.20u
+Mpd0 q   qb  vss vss nfet_03v3 L=0.50u W=0.80u
+Mpd1 qb  q   vss vss nfet_03v3 L=0.50u W=0.80u
+Mwa0 bl  wl  q   vss nfet_03v3 L=0.50u W=0.70u
+Mwa1 br  wl  qb  vss nfet_03v3 L=0.50u W=0.70u
+Mr0a r0n rwl0 vss vss nfet_03v3 L=0.50u W=0.70u
+Mr0b rbl0 q   r0n vss nfet_03v3 L=0.50u W=0.70u
+Mr1a r1n rwl1 vss vss nfet_03v3 L=0.50u W=0.70u
+Mr1b rbl1 q   r1n vss nfet_03v3 L=0.50u W=0.70u
+.ENDS gf180_sram10t_2r_compact

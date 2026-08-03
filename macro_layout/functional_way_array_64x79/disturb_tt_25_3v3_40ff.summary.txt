@@ -1,0 +1,10 @@
+case=disturb_tt_25_3v3_40ff
+returncode=0
+elapsed_s=150.831
+checks=1264
+passed=1264
+failed=0
+sense_groups=16
+required_margin_v=0.198000
+minimum_margin_v=0.5101150000000003
+overall_pass=True

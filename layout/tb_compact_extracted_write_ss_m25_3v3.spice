@@ -1,0 +1,24 @@
+.title GF180 compact extracted 10T dual-read SRAM write timing: SS -25C, 3.3V
+.include /home/srimanth/cache_tile/layout/signoff_10t_compact_lvs_final_pitch/gf180_10t_dualread_compact.cir
+.include /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice nfet_03v3_s
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice pfet_03v3_s
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice noise_corner
+.temp -25
+Vvdd vdd 0 3.3
+Vbl bl 0 PWL(0 0 680p 0 700p 3.3 1680p 3.3 1700p 0 3n 0)
+Vbr br 0 PWL(0 3.3 680p 3.3 700p 0 1680p 0 1700p 3.3 3n 3.3)
+Vwl wl 0 PWL(0 3.3 300p 3.3 320p 0 1n 0 1020p 3.3 1400p 3.3 1420p 0 2n 0 2020p 3.3 2400p 3.3 2420p 0 3n 0)
+Vrwl0 rwl0 0 0
+Vrwl1 rwl1 0 0
+Cbl0 rbl0 0 40f IC=3.3
+Cbl1 rbl1 0 40f IC=3.3
+Xcell bl br rbl0 rbl1 rwl0 rwl1 vdd 0 wl gf180_sram10t_2r_compact
+.control
+set noaskquit
+tran 0.5p 3n
+set filetype=ascii
+write /home/srimanth/cache_tile/layout/compact_write_ss_m25_3v3.raw all
+quit
+.endc
+.end

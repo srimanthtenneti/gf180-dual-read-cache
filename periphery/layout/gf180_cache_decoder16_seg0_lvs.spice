@@ -1,0 +1,30 @@
+.include gf180_cache_predecode3_lvs.spice
+.include gf180_cache_row_driver_lvs.spice
+.SUBCKT gf180_cache_decoder16_seg0 a0 a0b a1 a1b a2 a2b a3 a3b a4 a4b a5 a5b tile_en rwl0 rwl1 rwl2 rwl3 rwl4 rwl5 rwl6 rwl7 rwl8 rwl9 rwl10 rwl11 rwl12 rwl13 rwl14 rwl15 vdd vss
+Xp0_0 a3b a4b a5b pre0_0 vdd vss gf180_cache_predecode3
+Xp0_1 a3 a4b a5b pre0_1 vdd vss gf180_cache_predecode3
+Xp1_0 a0b a1b a2b pre1_0 vdd vss gf180_cache_predecode3
+Xp1_1 a0 a1b a2b pre1_1 vdd vss gf180_cache_predecode3
+Xp1_2 a0b a1 a2b pre1_2 vdd vss gf180_cache_predecode3
+Xp1_3 a0 a1 a2b pre1_3 vdd vss gf180_cache_predecode3
+Xp1_4 a0b a1b a2 pre1_4 vdd vss gf180_cache_predecode3
+Xp1_5 a0 a1b a2 pre1_5 vdd vss gf180_cache_predecode3
+Xp1_6 a0b a1 a2 pre1_6 vdd vss gf180_cache_predecode3
+Xp1_7 a0 a1 a2 pre1_7 vdd vss gf180_cache_predecode3
+Xrow0 pre0_0 pre1_0 tile_en rwl0 vdd vss gf180_cache_row_driver
+Xrow1 pre0_0 pre1_1 tile_en rwl1 vdd vss gf180_cache_row_driver
+Xrow2 pre0_0 pre1_2 tile_en rwl2 vdd vss gf180_cache_row_driver
+Xrow3 pre0_0 pre1_3 tile_en rwl3 vdd vss gf180_cache_row_driver
+Xrow4 pre0_0 pre1_4 tile_en rwl4 vdd vss gf180_cache_row_driver
+Xrow5 pre0_0 pre1_5 tile_en rwl5 vdd vss gf180_cache_row_driver
+Xrow6 pre0_0 pre1_6 tile_en rwl6 vdd vss gf180_cache_row_driver
+Xrow7 pre0_0 pre1_7 tile_en rwl7 vdd vss gf180_cache_row_driver
+Xrow8 pre0_1 pre1_0 tile_en rwl8 vdd vss gf180_cache_row_driver
+Xrow9 pre0_1 pre1_1 tile_en rwl9 vdd vss gf180_cache_row_driver
+Xrow10 pre0_1 pre1_2 tile_en rwl10 vdd vss gf180_cache_row_driver
+Xrow11 pre0_1 pre1_3 tile_en rwl11 vdd vss gf180_cache_row_driver
+Xrow12 pre0_1 pre1_4 tile_en rwl12 vdd vss gf180_cache_row_driver
+Xrow13 pre0_1 pre1_5 tile_en rwl13 vdd vss gf180_cache_row_driver
+Xrow14 pre0_1 pre1_6 tile_en rwl14 vdd vss gf180_cache_row_driver
+Xrow15 pre0_1 pre1_7 tile_en rwl15 vdd vss gf180_cache_row_driver
+.ENDS gf180_cache_decoder16_seg0

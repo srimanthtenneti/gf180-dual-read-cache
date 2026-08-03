@@ -1,0 +1,13 @@
+* GF180 custom differential tri-state write driver
+.SUBCKT gf180_cache_write_driver d wen wen_b bl br vdd vss
+Mdin db d vss vss nfet_03v3 L=0.28u W=5u
+Mdip db d vdd vdd pfet_03v3 L=0.28u W=10u
+Mbln0 bl db nbl vss nfet_03v3 L=0.28u W=10u
+Mbln1 nbl wen vss vss nfet_03v3 L=0.28u W=10u
+Mblp0 pbl wen_b vdd vdd pfet_03v3 L=0.28u W=20u
+Mblp1 bl db pbl vdd pfet_03v3 L=0.28u W=20u
+Mbrn0 br d nbr vss nfet_03v3 L=0.28u W=10u
+Mbrn1 nbr wen vss vss nfet_03v3 L=0.28u W=10u
+Mbrp0 pbr wen_b vdd vdd pfet_03v3 L=0.28u W=20u
+Mbrp1 br d pbr vdd pfet_03v3 L=0.28u W=20u
+.ENDS gf180_cache_write_driver

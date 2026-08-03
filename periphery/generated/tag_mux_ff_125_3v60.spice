@@ -1,0 +1,53 @@
+.title dynamic tag and custom mux ff_125_3v60
+.include /home/srimanth/cache_tile/periphery/spice/gf180_3v3_dynamic_tag_and_mux.spice
+.include /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice nfet_03v3_f
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice pfet_03v3_f
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice noise_corner
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice fets_mm
+.temp 125
+
+Vvdd vdd 0 3.6
+Vpch pch_n 0 PULSE(0 3.6 1n 20p 20p 3n 8n)
+Veval eval 0 PULSE(0 3.6 1n 20p 20p 3n 8n)
+Vsense sense 0 PULSE(0 3.6 1.4097809000000001n 20p 20p 2n 8n)
+Vmatch match0 0 0
+Vmismatch mismatch1 0 3.6
+Vvalidn valid_n 0 0
+Xmatch pch_n eval valid_n match0 ml_match vdd 0 cache_tag_matchline
+Xmiss pch_n eval valid_n mismatch1 ml_miss vdd 0 cache_tag_matchline
+Xhit_match ml_match sense hit_match vdd 0 cache_tag_hit_lane HIT_C=100f
+Xhit_miss ml_miss sense hit_miss vdd 0 cache_tag_hit_lane HIT_C=100f
+
+* Selected data rises while h0 is already valid.  The custom one-bit mux
+* drives a 20 fF local output/register load.
+Vd0 d0 0 PULSE(0 3.6 1.5n 20p 20p 2n 8n)
+Vd1 d1 0 0
+Vd2 d2 0 0
+Vd3 d3 0 0
+Vh0 h0 0 3.6
+Vh0n h0n 0 0
+Vh1 h1 0 0
+Vh1n h1n 0 3.6
+Vh2 h2 0 0
+Vh2n h2n 0 3.6
+Vh3 h3 0 0
+Vh3n h3n 0 3.6
+Xmux d0 d1 d2 d3 h0 h0n h1 h1n h2 h2n h3 h3n q vdd 0 cache_tg_way_mux_bit
+Cq q 0 20f
+
+.control
+set noaskquit
+tran 0.5p 3n
+meas tran eval50 when v(eval)=1.8 rise=1
+meas tran hit50 when v(hit_match)=1.8 rise=1
+meas tran tag_hit_delay trig v(eval) val=1.8 rise=1 targ v(hit_match) val=1.8 rise=1
+meas tran miss_hit_max max v(hit_miss) from=1.4097809000000001n to=2.5n
+meas tran match_ml_min min v(ml_match) from=1.05n to=2.5n
+meas tran d50 when v(d0)=1.8 rise=1
+meas tran q50 when v(q)=1.8 rise=1
+meas tran mux_delay trig v(d0) val=1.8 rise=1 targ v(q) val=1.8 rise=1
+wrdata /home/srimanth/cache_tile/periphery/results/tag_mux_ff_125_3v60.dat time v(eval) v(sense) v(ml_match) v(ml_miss) v(hit_match) v(hit_miss) v(d0) v(q)
+quit
+.endc
+.end

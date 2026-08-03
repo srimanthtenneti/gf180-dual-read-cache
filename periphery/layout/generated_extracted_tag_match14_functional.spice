@@ -1,0 +1,81 @@
+.title Extracted GF180 tag comparator functional test: SS -25C 3.3V
+.include /home/srimanth/cache_tile/periphery/layout/signoff_tag_match14_lvs/gf180_cache_tag_match14.cir
+.include /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice nfet_03v3_s
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice pfet_03v3_s
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice noise_corner
+.temp -25
+Vvdd vdd 0 3.3
+Vpch pch_n 0 PWL(0 0 .35n 0 .40n 3.3 1.20n 3.3 1.25n 0 1.65n 0 1.70n 3.3 2.50n 3.3 2.55n 0 2.95n 0 3.00n 3.3 3.8n 3.3)
+Veval eval 0 PWL(0 0 .45n 0 .50n 3.3 1.15n 3.3 1.20n 0 1.75n 0 1.80n 3.3 2.45n 3.3 2.50n 0 3.05n 0 3.10n 3.3 3.75n 3.3 3.8n 0)
+Vvalid valid_n 0 PWL(0 0 2.80n 0 2.85n 3.3 3.8n 3.3)
+Vst0 st0 0 0
+Vstb0 stb0 0 3.3
+Vq0 q0 0 PWL(0 0 1.45n 0 1.50n 3.3 3.8n 3.3)
+Vqb0 qb0 0 PWL(0 3.3 1.45n 3.3 1.50n 0 3.8n 0)
+Vst1 st1 0 3.3
+Vstb1 stb1 0 0
+Vq1 q1 0 3.3
+Vqb1 qb1 0 0
+Vst2 st2 0 0
+Vstb2 stb2 0 3.3
+Vq2 q2 0 0
+Vqb2 qb2 0 3.3
+Vst3 st3 0 3.3
+Vstb3 stb3 0 0
+Vq3 q3 0 3.3
+Vqb3 qb3 0 0
+Vst4 st4 0 3.3
+Vstb4 stb4 0 0
+Vq4 q4 0 3.3
+Vqb4 qb4 0 0
+Vst5 st5 0 0
+Vstb5 stb5 0 3.3
+Vq5 q5 0 0
+Vqb5 qb5 0 3.3
+Vst6 st6 0 3.3
+Vstb6 stb6 0 0
+Vq6 q6 0 3.3
+Vqb6 qb6 0 0
+Vst7 st7 0 0
+Vstb7 stb7 0 3.3
+Vq7 q7 0 0
+Vqb7 qb7 0 3.3
+Vst8 st8 0 0
+Vstb8 stb8 0 3.3
+Vq8 q8 0 0
+Vqb8 qb8 0 3.3
+Vst9 st9 0 3.3
+Vstb9 stb9 0 0
+Vq9 q9 0 3.3
+Vqb9 qb9 0 0
+Vst10 st10 0 0
+Vstb10 stb10 0 3.3
+Vq10 q10 0 0
+Vqb10 qb10 0 3.3
+Vst11 st11 0 3.3
+Vstb11 stb11 0 0
+Vq11 q11 0 3.3
+Vqb11 qb11 0 0
+Vst12 st12 0 0
+Vstb12 stb12 0 3.3
+Vq12 q12 0 0
+Vqb12 qb12 0 3.3
+Vst13 st13 0 3.3
+Vstb13 stb13 0 0
+Vq13 q13 0 3.3
+Vqb13 qb13 0 0
+Xtag eval hit hit_n pch_n q0 q1 q10 q11 q12 q13 q2 q3 q4 q5 q6 q7 q8 q9 qb0 qb1 qb10 qb11 qb12 qb13 qb2 qb3 qb4 qb5 qb6 qb7 qb8 qb9 st0 st1 st10 st11 st12 st13 st2 st3 st4 st5 st6 st7 st8 st9 stb0 stb1 stb10 stb11 stb12 stb13 stb2 stb3 stb4 stb5 stb6 stb7 stb8 stb9 valid_n vdd 0 gf180_cache_tag_match14
+Chit hit 0 40f
+Chitn hit_n 0 40f
+.control
+set noaskquit
+tran 0.5p 3.8n
+meas tran match_hit find v(hit) at=1.00n
+meas tran mismatch_hit find v(hit) at=2.43n
+meas tran invalid_hit find v(hit) at=3.60n
+meas tran mismatch_delay trig v(eval) val=1.65 rise=2 targ v(hit) val=1.65 fall=1
+wrdata /home/srimanth/cache_tile/periphery/layout/extracted_tag_match14_functional.dat time v(pch_n) v(eval) v(valid_n) v(hit) v(hit_n)
+quit
+.endc
+.end

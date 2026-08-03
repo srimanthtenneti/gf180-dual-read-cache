@@ -1,0 +1,32 @@
+.title GF180 compact LVS-extracted latch SA: SS -25C 3.3V
+.include /home/srimanth/cache_tile/sense_amp/layout/signoff_sa_compact_lvs_r0/gf180_se_latch_sa_compact.cir
+.include /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice nfet_03v3_f
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice pfet_03v3_f
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice noise_corner
+.temp 125
+
+Vvdd vdd 0 3.3
+Vsen sen 0 PULSE(0 3.3 1n 20p 20p 500p 2n)
+Vdata_low  rbl_low  0 3.050
+Vdata_high rbl_high 0 3.150
+Vref0 ref0 0 3.100
+Vref1 ref1 0 3.100
+
+* Extracted subcircuit pin order: dout dout_b rbl rbl_ref sen vdd vss.
+Xsa_q1 dout_q1 doutb_q1 rbl_low  ref0 sen vdd 0 gf180_se_latch_sa_compact
+Xsa_q0 dout_q0 doutb_q0 rbl_high ref1 sen vdd 0 gf180_se_latch_sa_compact
+Cq1 dout_q1 0 20f
+Cq0 dout_q0 0 20f
+
+.control
+set noaskquit
+tran 0.5p 1.6n
+meas tran sen50 when v(sen)=1.65 rise=1
+meas tran q1_valid when v(dout_q1)=2.97 rise=1
+meas tran q1_delay trig v(sen) val=1.65 rise=1 targ v(dout_q1) val=2.97 rise=1
+meas tran q0_value find v(dout_q0) at=1.45n
+wrdata /home/srimanth/cache_tile/sense_amp/layout/compact_sa_ff_125_waveforms.dat time v(sen) v(dout_q1) v(dout_q0)
+quit
+.endc
+.end

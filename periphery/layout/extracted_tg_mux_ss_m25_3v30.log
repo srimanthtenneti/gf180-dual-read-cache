@@ -1,0 +1,15 @@
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+Using KLU as Direct Linear Solver
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: extracted TG mux ss_m25_3v30
+
+Doing analysis at TEMP = -25.000000 and TNOM = 27.000000
+
+ Reference value :  9.16140e-10
+No. of Data Rows : 4014
+delay               =  4.368209e-11 targ=  1.053682e-09 trig=  1.010000e-09
+ngspice-42 done

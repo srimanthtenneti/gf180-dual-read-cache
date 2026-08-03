@@ -1,0 +1,17 @@
+
+Note: Compatibility modes selected: hs a
+
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Circuit: GF180 single-ended latch SA standalone: SS -25C 3.3V
+
+Doing analysis at TEMP = -25.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+
+No. of Data Rows : 3220
+sen50               =  1.010000e-09
+q1_valid            =  1.340320e-09
+q0_value            =  2.546134e-03
+ngspice-42 done

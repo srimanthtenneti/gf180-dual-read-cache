@@ -1,0 +1,25 @@
+* GF180MCU 3.3 V direct-regenerative single-ended sense amplifier.
+*
+* The high-common-mode RBL/RBL_REF pair drives an NMOS differential pair.
+* Cross-coupled PMOS loads regenerate the first differential current directly,
+* avoiding an extra slow internal stage.  SEN=0 precharges; SEN=1 evaluates.
+* DOUT=1 when RBL<RBL_REF, matching stored Q=1 in the 10T read cell.
+.subckt gf180_se_directregen_sa rbl rbl_ref sen dout dout_b vdd vss
+
+Mtail tail sen vss vss nfet_03v3.0 W=12.00u L=0.28u
+Min_d out_d rbl     tail vss nfet_03v3.0 W=6.00u L=0.28u
+Min_r out_r rbl_ref tail vss nfet_03v3.0 W=6.00u L=0.28u
+Mreg_d out_d out_r vdd vdd pfet_03v3.0 W=5.00u L=0.28u
+Mreg_r out_r out_d vdd vdd pfet_03v3.0 W=5.00u L=0.28u
+
+* Symmetric full precharge eliminates decision history.
+Mpre_d out_d sen vdd vdd pfet_03v3.0 W=4.00u L=0.28u
+Mpre_r out_r sen vdd vdd pfet_03v3.0 W=4.00u L=0.28u
+
+* Isolated complementary outputs, each sized to drive 20 fF directly.
+Moutn  dout   out_r vss vss nfet_03v3.0 W=5.00u L=0.28u
+Moutp  dout   out_r vdd vdd pfet_03v3.0 W=10.00u L=0.28u
+Moutbn dout_b out_d vss vss nfet_03v3.0 W=5.00u L=0.28u
+Moutbp dout_b out_d vdd vdd pfet_03v3.0 W=10.00u L=0.28u
+
+.ends gf180_se_directregen_sa

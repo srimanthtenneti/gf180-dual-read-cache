@@ -1,0 +1,11 @@
+magic
+tech gf180mcuD
+magscale 1 5
+timestamp 1785683626
+<< checkpaint >>
+rect -1000 -1000 1162 1186
+use nfet_03v3_ECN4ZK  MN0
+timestamp 0
+transform 1 0 81 0 1 93
+box -81 -93 81 93
+<< end >>

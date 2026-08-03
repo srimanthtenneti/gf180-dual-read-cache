@@ -1,0 +1,10 @@
+case=exhaustive_tt_25_3v3_40ff
+returncode=0
+elapsed_s=0.000
+checks=5056
+passed=5056
+failed=0
+sense_groups=64
+required_margin_v=0.198000
+minimum_margin_v=0.4614600000000002
+overall_pass=True

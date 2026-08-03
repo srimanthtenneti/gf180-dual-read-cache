@@ -1,0 +1,18 @@
+
+Note: Compatibility modes selected: hs a
+
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Circuit: Extracted GF180 tag comparator functional test: SS -25C 3.3V
+
+Doing analysis at TEMP = -25.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+
+No. of Data Rows : 7677
+match_hit           =  3.300000e+00
+mismatch_hit        =  2.543891e-01
+invalid_hit         =  3.577810e-03
+mismatch_delay      =  6.111771e-10 targ=  2.386177e-09 trig=  1.775000e-09
+ngspice-42 done

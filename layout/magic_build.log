@@ -1,0 +1,140 @@
+
+Magic 8.3 revision 105 - Compiled on Mon, 06 Dec 2021 22:32:27 +0200.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Sourcing design .magicrc for technology gf180mcuD ...
+10 Magic internal units = 1 Lambda
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 20: section version:
+	Error:  Magic version 8.3.411 is required by this techfile, but this version of magic is 8.3.105.
+Input style import: scaleFactor=10, multiplier=2
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 2884: section drc:
+	Rule type "surround" usage: surround layers1 layers2 distance presence why
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 2905: section drc:
+	Rule type "surround" usage: surround layers1 layers2 distance presence why
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 2970: section drc:
+	Rule type "surround" usage: surround layers1 layers2 distance presence why
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 2974: section drc:
+	Rule type "surround" usage: surround layers1 layers2 distance presence why
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 2998: section drc:
+	Rule type "surround" usage: surround layers1 layers2 distance presence why
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3007: section drc:
+	Rule type "surround" usage: surround layers1 layers2 distance presence why
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3026: section drc:
+	Rule type "surround" usage: surround layers1 layers2 distance presence why
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3035: section drc:
+	Rule type "surround" usage: surround layers1 layers2 distance presence why
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3061: section drc:
+	Rule type "surround" usage: surround layers1 layers2 distance presence why
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3063: section drc:
+	Rule type "surround" usage: surround layers1 layers2 distance presence why
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3093: section drc:
+	Rule type "width" usage: width layers width why
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3094: section drc:
+	Rule type "width" usage: width layers width why
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3103: section drc:
+	Rule type "width" usage: width layers width why
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3104: section drc:
+	Rule type "width" usage: width layers width why
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3257: section extract:
+	Illegal keyword.  Legal keywords are:
+	 areacap contact cscale defaultareacap defaultoverlap defaultperimeter defaultsideoverlap defaultsidewall device fet fetresist height antenna model tiedown lambda overlap perimc planeorder noplaneordering resist rscale sidehalo sideoverlap sidewall step style substrate units variants
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3511: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3518: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3535: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3557: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3585: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3618: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3685: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3692: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3709: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3731: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3759: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3792: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3858: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3865: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3883: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3904: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3932: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 3965: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 4126: section extract:
+	Unrecognized layer (type) name "a1>99.0"
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 4126: section extract:
+	Ambiguous layer (type) name "error"
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 4127: section extract:
+	Unrecognized layer (type) name "a1>24.0"
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 4127: section extract:
+	Ambiguous layer (type) name "error"
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 4128: section extract:
+	Unrecognized layer (type) name "a1>8.5"
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 4128: section extract:
+	Ambiguous layer (type) name "error"
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 4129: section extract:
+	Unrecognized layer (type) name "a1>4.2"
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 4129: section extract:
+	Ambiguous layer (type) name "error"
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 4130: section extract:
+	Unrecognized layer (type) name "a1>2.0"
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 4130: section extract:
+	Ambiguous layer (type) name "error"
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 4131: section extract:
+	Unrecognized layer (type) name "a1>1.0"
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 4131: section extract:
+	Ambiguous layer (type) name "error"
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 4133: section extract:
+	Unrecognized layer (type) name "a2>4.1"
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 4133: section extract:
+	Ambiguous layer (type) name "error"
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 4134: section extract:
+	Unrecognized layer (type) name "a2>2.0"
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 4134: section extract:
+	Ambiguous layer (type) name "error"
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 4135: section extract:
+	Unrecognized layer (type) name "a2>99.0"
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 4135: section extract:
+	Ambiguous layer (type) name "error"
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 4136: section extract:
+	Unrecognized layer (type) name "a2>24.0"
+/home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech: line 4136: section extract:
+	Ambiguous layer (type) name "error"
+The following sections of /home/srimanth/.volare/gf180mcuD/libs.tech/magic/gf180mcuD.tech contained errors:
+    version
+Loading gf180mcuD Device Generator Menu ...
+Scaled tech values by 10 / 1 to match internal grid scaling

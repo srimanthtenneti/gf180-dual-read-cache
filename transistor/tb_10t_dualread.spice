@@ -1,0 +1,17 @@
+.title 10T dual-read SRAM smoke test
+.include /home/srimanth/cache_tile/transistor/sky130_10t_dualread.spice
+.include /home/srimanth/.volare/volare/sky130/versions/c6d73a35f524070e85faff4a6a9eef49553ebc2b/sky130A/libs.tech/ngspice/sky130.lib.spice
+.lib TT
+.param VDD=1.8
+Vvdd vdd 0 {VDD}
+Vss vss 0 0
+Vbl bl 0 0
+Vbr br 0 {VDD}
+Vwl wl 0 0
+Vrwl0 rwl0 0 0
+Vrwl1 rwl1 0 0
+Vpre0 rbl0 0 {VDD}
+Vpre1 rbl1 0 {VDD}
+Xcell bl br rbl0 rbl1 wl rwl0 rwl1 vdd vss sram10t_2r
+.tran 1p 2n
+.end

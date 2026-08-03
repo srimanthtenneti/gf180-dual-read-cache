@@ -1,0 +1,23 @@
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+Using KLU as Direct Linear Solver
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: custom GF180 cache decoder ff_125_3v60 maxRC
+
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+ Reference value :  8.12280e-10
+ Reference value :  1.57350e-09
+ Reference value :  2.46350e-09
+ Reference value :  3.35750e-09
+No. of Data Rows : 4014
+addr50              =  1.010000e-09
+rwl50               =  1.456493e-09
+decoder_delay       =  4.464928e-10 targ=  1.456493e-09 trig=  1.010000e-09
+rwl10               =  1.412260e-09
+rwl90               =  1.526189e-09
+rwl_slew            =  1.139284e-10 targ=  1.526189e-09 trig=  1.412260e-09
+ngspice-42 done

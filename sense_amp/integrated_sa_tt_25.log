@@ -1,0 +1,15 @@
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+Using KLU as Direct Linear Solver
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: Extracted GF180 10T cell plus dual latch SAs: SS -25C 3.3V 40fF
+
+Doing analysis at TEMP = 25.000000 and TNOM = 27.000000
+
+Using transient initial conditions
+ Reference value :  2.69456e-10 Reference value :  6.26750e-10 Reference value :  1.01425e-09 Reference value :  1.36925e-09 Reference value :  1.71525e-09 Reference value :  2.04825e-09 Reference value :  2.38675e-09 Reference value :  2.73775e-09
+No. of Data Rows : 6046
+ngspice-42 done

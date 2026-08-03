@@ -1,0 +1,14 @@
+* GF180 3.3 V selected sense-amplifier layout reference
+.SUBCKT gf180_se_latch_sa rbl rbl_ref sen dout dout_b vdd vss
+Mtail ntail sen vss vss nfet_03v3 L=0.28u W=12.00u
+Mln0 sn snb ntail vss nfet_03v3 L=0.28u W=2.00u
+Mln1 snb sn ntail vss nfet_03v3 L=0.28u W=2.00u
+Mlp0 sn snb vdd vdd pfet_03v3 L=0.28u W=4.00u
+Mlp1 snb sn vdd vdd pfet_03v3 L=0.28u W=4.00u
+Msample_data sn sen rbl vdd pfet_03v3 L=0.28u W=3.00u
+Msample_ref snb sen rbl_ref vdd pfet_03v3 L=0.28u W=3.00u
+Moutn dout sn vss vss nfet_03v3 L=0.28u W=2.00u
+Moutp dout sn vdd vdd pfet_03v3 L=0.28u W=4.00u
+Moutbn dout_b snb vss vss nfet_03v3 L=0.28u W=2.00u
+Moutbp dout_b snb vdd vdd pfet_03v3 L=0.28u W=4.00u
+.ENDS gf180_se_latch_sa

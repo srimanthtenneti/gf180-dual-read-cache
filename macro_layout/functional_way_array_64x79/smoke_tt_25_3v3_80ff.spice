@@ -1,0 +1,841 @@
+.title Extracted GF180 64x79 array smoke: tt_25_3v3 load=80fF
+.include /home/srimanth/cache_tile/macro_layout/signoff_way_array_64x79_lvs/gf180_cache_way_array_64x79.cir
+.include /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice nfet_03v3_t
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice pfet_03v3_t
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice noise_corner
+.temp 25
+.options method=gear reltol=2e-3 vabstol=1e-5 iabstol=1e-12 gmin=1e-12
+Vvdd vdd 0 3.3
+Vbl0 bl_0 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr0 br_0 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl1 bl_1 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr1 br_1 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl2 bl_2 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr2 br_2 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl3 bl_3 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr3 br_3 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl4 bl_4 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr4 br_4 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl5 bl_5 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr5 br_5 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl6 bl_6 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr6 br_6 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl7 bl_7 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr7 br_7 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl8 bl_8 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr8 br_8 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl9 bl_9 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr9 br_9 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl10 bl_10 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr10 br_10 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl11 bl_11 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr11 br_11 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl12 bl_12 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr12 br_12 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl13 bl_13 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr13 br_13 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl14 bl_14 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr14 br_14 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl15 bl_15 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr15 br_15 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl16 bl_16 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr16 br_16 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl17 bl_17 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr17 br_17 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl18 bl_18 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr18 br_18 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl19 bl_19 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr19 br_19 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl20 bl_20 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr20 br_20 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl21 bl_21 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr21 br_21 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl22 bl_22 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr22 br_22 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl23 bl_23 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr23 br_23 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl24 bl_24 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr24 br_24 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl25 bl_25 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr25 br_25 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl26 bl_26 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr26 br_26 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl27 bl_27 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr27 br_27 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl28 bl_28 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr28 br_28 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl29 bl_29 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr29 br_29 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl30 bl_30 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr30 br_30 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl31 bl_31 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr31 br_31 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl32 bl_32 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr32 br_32 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl33 bl_33 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr33 br_33 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl34 bl_34 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr34 br_34 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl35 bl_35 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr35 br_35 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl36 bl_36 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr36 br_36 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl37 bl_37 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr37 br_37 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl38 bl_38 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr38 br_38 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl39 bl_39 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr39 br_39 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl40 bl_40 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr40 br_40 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl41 bl_41 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr41 br_41 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl42 bl_42 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr42 br_42 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl43 bl_43 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr43 br_43 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl44 bl_44 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr44 br_44 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl45 bl_45 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr45 br_45 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl46 bl_46 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr46 br_46 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl47 bl_47 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr47 br_47 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl48 bl_48 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr48 br_48 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl49 bl_49 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr49 br_49 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl50 bl_50 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr50 br_50 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl51 bl_51 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr51 br_51 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl52 bl_52 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr52 br_52 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl53 bl_53 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr53 br_53 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl54 bl_54 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr54 br_54 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl55 bl_55 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr55 br_55 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl56 bl_56 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr56 br_56 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl57 bl_57 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr57 br_57 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl58 bl_58 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr58 br_58 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl59 bl_59 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr59 br_59 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl60 bl_60 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr60 br_60 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl61 bl_61 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr61 br_61 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl62 bl_62 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr62 br_62 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl63 bl_63 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr63 br_63 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl64 bl_64 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr64 br_64 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl65 bl_65 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr65 br_65 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl66 bl_66 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr66 br_66 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl67 bl_67 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr67 br_67 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl68 bl_68 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr68 br_68 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl69 bl_69 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr69 br_69 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl70 bl_70 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr70 br_70 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl71 bl_71 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr71 br_71 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl72 bl_72 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr72 br_72 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl73 bl_73 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr73 br_73 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl74 bl_74 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr74 br_74 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl75 bl_75 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr75 br_75 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl76 bl_76 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbr76 br_76 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbl77 bl_77 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr77 br_77 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vbl78 bl_78 0 PWL(0.000n 3.3 0.880n 3.3 0.900n 3.3 3.400n 3.3)
+Vbr78 br_78 0 PWL(0.000n 0 0.880n 0 0.900n 0 3.400n 0)
+Vwl0 wl_0 0 PWL(0.000n 0 0.120n 0 0.140n 3.3 0.420n 3.3 0.440n 0 3.400n 0)
+Vwl1 wl_1 0 PWL(0.000n 0 3.400n 0)
+Vwl2 wl_2 0 PWL(0.000n 0 3.400n 0)
+Vwl3 wl_3 0 PWL(0.000n 0 3.400n 0)
+Vwl4 wl_4 0 PWL(0.000n 0 3.400n 0)
+Vwl5 wl_5 0 PWL(0.000n 0 3.400n 0)
+Vwl6 wl_6 0 PWL(0.000n 0 3.400n 0)
+Vwl7 wl_7 0 PWL(0.000n 0 3.400n 0)
+Vwl8 wl_8 0 PWL(0.000n 0 3.400n 0)
+Vwl9 wl_9 0 PWL(0.000n 0 3.400n 0)
+Vwl10 wl_10 0 PWL(0.000n 0 3.400n 0)
+Vwl11 wl_11 0 PWL(0.000n 0 3.400n 0)
+Vwl12 wl_12 0 PWL(0.000n 0 3.400n 0)
+Vwl13 wl_13 0 PWL(0.000n 0 3.400n 0)
+Vwl14 wl_14 0 PWL(0.000n 0 3.400n 0)
+Vwl15 wl_15 0 PWL(0.000n 0 3.400n 0)
+Vwl16 wl_16 0 PWL(0.000n 0 3.400n 0)
+Vwl17 wl_17 0 PWL(0.000n 0 3.400n 0)
+Vwl18 wl_18 0 PWL(0.000n 0 3.400n 0)
+Vwl19 wl_19 0 PWL(0.000n 0 3.400n 0)
+Vwl20 wl_20 0 PWL(0.000n 0 3.400n 0)
+Vwl21 wl_21 0 PWL(0.000n 0 3.400n 0)
+Vwl22 wl_22 0 PWL(0.000n 0 3.400n 0)
+Vwl23 wl_23 0 PWL(0.000n 0 3.400n 0)
+Vwl24 wl_24 0 PWL(0.000n 0 3.400n 0)
+Vwl25 wl_25 0 PWL(0.000n 0 3.400n 0)
+Vwl26 wl_26 0 PWL(0.000n 0 3.400n 0)
+Vwl27 wl_27 0 PWL(0.000n 0 3.400n 0)
+Vwl28 wl_28 0 PWL(0.000n 0 3.400n 0)
+Vwl29 wl_29 0 PWL(0.000n 0 3.400n 0)
+Vwl30 wl_30 0 PWL(0.000n 0 3.400n 0)
+Vwl31 wl_31 0 PWL(0.000n 0 3.400n 0)
+Vwl32 wl_32 0 PWL(0.000n 0 3.400n 0)
+Vwl33 wl_33 0 PWL(0.000n 0 3.400n 0)
+Vwl34 wl_34 0 PWL(0.000n 0 3.400n 0)
+Vwl35 wl_35 0 PWL(0.000n 0 3.400n 0)
+Vwl36 wl_36 0 PWL(0.000n 0 3.400n 0)
+Vwl37 wl_37 0 PWL(0.000n 0 3.400n 0)
+Vwl38 wl_38 0 PWL(0.000n 0 3.400n 0)
+Vwl39 wl_39 0 PWL(0.000n 0 3.400n 0)
+Vwl40 wl_40 0 PWL(0.000n 0 3.400n 0)
+Vwl41 wl_41 0 PWL(0.000n 0 3.400n 0)
+Vwl42 wl_42 0 PWL(0.000n 0 3.400n 0)
+Vwl43 wl_43 0 PWL(0.000n 0 3.400n 0)
+Vwl44 wl_44 0 PWL(0.000n 0 3.400n 0)
+Vwl45 wl_45 0 PWL(0.000n 0 3.400n 0)
+Vwl46 wl_46 0 PWL(0.000n 0 3.400n 0)
+Vwl47 wl_47 0 PWL(0.000n 0 3.400n 0)
+Vwl48 wl_48 0 PWL(0.000n 0 3.400n 0)
+Vwl49 wl_49 0 PWL(0.000n 0 3.400n 0)
+Vwl50 wl_50 0 PWL(0.000n 0 3.400n 0)
+Vwl51 wl_51 0 PWL(0.000n 0 3.400n 0)
+Vwl52 wl_52 0 PWL(0.000n 0 3.400n 0)
+Vwl53 wl_53 0 PWL(0.000n 0 3.400n 0)
+Vwl54 wl_54 0 PWL(0.000n 0 3.400n 0)
+Vwl55 wl_55 0 PWL(0.000n 0 3.400n 0)
+Vwl56 wl_56 0 PWL(0.000n 0 3.400n 0)
+Vwl57 wl_57 0 PWL(0.000n 0 3.400n 0)
+Vwl58 wl_58 0 PWL(0.000n 0 3.400n 0)
+Vwl59 wl_59 0 PWL(0.000n 0 3.400n 0)
+Vwl60 wl_60 0 PWL(0.000n 0 3.400n 0)
+Vwl61 wl_61 0 PWL(0.000n 0 3.400n 0)
+Vwl62 wl_62 0 PWL(0.000n 0 3.400n 0)
+Vwl63 wl_63 0 PWL(0.000n 0 1.020n 0 1.040n 3.3 1.320n 3.3 1.340n 0 3.400n 0)
+Vpch pch_n 0 PWL(0.000n 3.3 2.100n 3.3 2.120n 0 2.300n 0 2.320n 3.3 3.400n 3.3)
+Vrwl0_0 rwl0_0 0 PWL(0.000n 0 2.400n 0 2.420n 3.3 2.800n 3.3 2.820n 0 3.400n 0)
+Vrwl1_0 rwl1_0 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_1 rwl0_1 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_1 rwl1_1 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_2 rwl0_2 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_2 rwl1_2 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_3 rwl0_3 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_3 rwl1_3 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_4 rwl0_4 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_4 rwl1_4 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_5 rwl0_5 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_5 rwl1_5 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_6 rwl0_6 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_6 rwl1_6 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_7 rwl0_7 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_7 rwl1_7 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_8 rwl0_8 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_8 rwl1_8 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_9 rwl0_9 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_9 rwl1_9 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_10 rwl0_10 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_10 rwl1_10 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_11 rwl0_11 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_11 rwl1_11 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_12 rwl0_12 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_12 rwl1_12 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_13 rwl0_13 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_13 rwl1_13 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_14 rwl0_14 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_14 rwl1_14 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_15 rwl0_15 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_15 rwl1_15 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_16 rwl0_16 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_16 rwl1_16 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_17 rwl0_17 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_17 rwl1_17 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_18 rwl0_18 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_18 rwl1_18 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_19 rwl0_19 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_19 rwl1_19 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_20 rwl0_20 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_20 rwl1_20 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_21 rwl0_21 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_21 rwl1_21 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_22 rwl0_22 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_22 rwl1_22 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_23 rwl0_23 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_23 rwl1_23 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_24 rwl0_24 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_24 rwl1_24 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_25 rwl0_25 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_25 rwl1_25 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_26 rwl0_26 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_26 rwl1_26 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_27 rwl0_27 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_27 rwl1_27 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_28 rwl0_28 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_28 rwl1_28 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_29 rwl0_29 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_29 rwl1_29 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_30 rwl0_30 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_30 rwl1_30 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_31 rwl0_31 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_31 rwl1_31 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_32 rwl0_32 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_32 rwl1_32 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_33 rwl0_33 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_33 rwl1_33 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_34 rwl0_34 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_34 rwl1_34 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_35 rwl0_35 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_35 rwl1_35 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_36 rwl0_36 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_36 rwl1_36 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_37 rwl0_37 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_37 rwl1_37 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_38 rwl0_38 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_38 rwl1_38 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_39 rwl0_39 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_39 rwl1_39 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_40 rwl0_40 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_40 rwl1_40 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_41 rwl0_41 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_41 rwl1_41 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_42 rwl0_42 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_42 rwl1_42 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_43 rwl0_43 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_43 rwl1_43 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_44 rwl0_44 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_44 rwl1_44 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_45 rwl0_45 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_45 rwl1_45 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_46 rwl0_46 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_46 rwl1_46 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_47 rwl0_47 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_47 rwl1_47 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_48 rwl0_48 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_48 rwl1_48 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_49 rwl0_49 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_49 rwl1_49 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_50 rwl0_50 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_50 rwl1_50 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_51 rwl0_51 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_51 rwl1_51 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_52 rwl0_52 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_52 rwl1_52 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_53 rwl0_53 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_53 rwl1_53 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_54 rwl0_54 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_54 rwl1_54 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_55 rwl0_55 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_55 rwl1_55 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_56 rwl0_56 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_56 rwl1_56 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_57 rwl0_57 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_57 rwl1_57 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_58 rwl0_58 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_58 rwl1_58 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_59 rwl0_59 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_59 rwl1_59 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_60 rwl0_60 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_60 rwl1_60 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_61 rwl0_61 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_61 rwl1_61 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_62 rwl0_62 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_62 rwl1_62 0 PWL(0.000n 0 3.400n 0)
+Vrwl0_63 rwl0_63 0 PWL(0.000n 0 3.400n 0)
+Vrwl1_63 rwl1_63 0 PWL(0.000n 0 2.400n 0 2.420n 3.3 2.800n 3.3 2.820n 0 3.400n 0)
+Mpch_0_0 rbl0_0 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_0 rbl0_0 0 80f IC=3.3
+Mpch_1_0 rbl1_0 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_0 rbl1_0 0 80f IC=3.3
+Mpch_0_1 rbl0_1 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_1 rbl0_1 0 80f IC=3.3
+Mpch_1_1 rbl1_1 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_1 rbl1_1 0 80f IC=3.3
+Mpch_0_2 rbl0_2 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_2 rbl0_2 0 80f IC=3.3
+Mpch_1_2 rbl1_2 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_2 rbl1_2 0 80f IC=3.3
+Mpch_0_3 rbl0_3 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_3 rbl0_3 0 80f IC=3.3
+Mpch_1_3 rbl1_3 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_3 rbl1_3 0 80f IC=3.3
+Mpch_0_4 rbl0_4 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_4 rbl0_4 0 80f IC=3.3
+Mpch_1_4 rbl1_4 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_4 rbl1_4 0 80f IC=3.3
+Mpch_0_5 rbl0_5 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_5 rbl0_5 0 80f IC=3.3
+Mpch_1_5 rbl1_5 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_5 rbl1_5 0 80f IC=3.3
+Mpch_0_6 rbl0_6 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_6 rbl0_6 0 80f IC=3.3
+Mpch_1_6 rbl1_6 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_6 rbl1_6 0 80f IC=3.3
+Mpch_0_7 rbl0_7 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_7 rbl0_7 0 80f IC=3.3
+Mpch_1_7 rbl1_7 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_7 rbl1_7 0 80f IC=3.3
+Mpch_0_8 rbl0_8 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_8 rbl0_8 0 80f IC=3.3
+Mpch_1_8 rbl1_8 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_8 rbl1_8 0 80f IC=3.3
+Mpch_0_9 rbl0_9 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_9 rbl0_9 0 80f IC=3.3
+Mpch_1_9 rbl1_9 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_9 rbl1_9 0 80f IC=3.3
+Mpch_0_10 rbl0_10 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_10 rbl0_10 0 80f IC=3.3
+Mpch_1_10 rbl1_10 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_10 rbl1_10 0 80f IC=3.3
+Mpch_0_11 rbl0_11 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_11 rbl0_11 0 80f IC=3.3
+Mpch_1_11 rbl1_11 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_11 rbl1_11 0 80f IC=3.3
+Mpch_0_12 rbl0_12 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_12 rbl0_12 0 80f IC=3.3
+Mpch_1_12 rbl1_12 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_12 rbl1_12 0 80f IC=3.3
+Mpch_0_13 rbl0_13 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_13 rbl0_13 0 80f IC=3.3
+Mpch_1_13 rbl1_13 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_13 rbl1_13 0 80f IC=3.3
+Mpch_0_14 rbl0_14 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_14 rbl0_14 0 80f IC=3.3
+Mpch_1_14 rbl1_14 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_14 rbl1_14 0 80f IC=3.3
+Mpch_0_15 rbl0_15 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_15 rbl0_15 0 80f IC=3.3
+Mpch_1_15 rbl1_15 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_15 rbl1_15 0 80f IC=3.3
+Mpch_0_16 rbl0_16 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_16 rbl0_16 0 80f IC=3.3
+Mpch_1_16 rbl1_16 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_16 rbl1_16 0 80f IC=3.3
+Mpch_0_17 rbl0_17 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_17 rbl0_17 0 80f IC=3.3
+Mpch_1_17 rbl1_17 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_17 rbl1_17 0 80f IC=3.3
+Mpch_0_18 rbl0_18 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_18 rbl0_18 0 80f IC=3.3
+Mpch_1_18 rbl1_18 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_18 rbl1_18 0 80f IC=3.3
+Mpch_0_19 rbl0_19 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_19 rbl0_19 0 80f IC=3.3
+Mpch_1_19 rbl1_19 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_19 rbl1_19 0 80f IC=3.3
+Mpch_0_20 rbl0_20 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_20 rbl0_20 0 80f IC=3.3
+Mpch_1_20 rbl1_20 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_20 rbl1_20 0 80f IC=3.3
+Mpch_0_21 rbl0_21 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_21 rbl0_21 0 80f IC=3.3
+Mpch_1_21 rbl1_21 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_21 rbl1_21 0 80f IC=3.3
+Mpch_0_22 rbl0_22 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_22 rbl0_22 0 80f IC=3.3
+Mpch_1_22 rbl1_22 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_22 rbl1_22 0 80f IC=3.3
+Mpch_0_23 rbl0_23 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_23 rbl0_23 0 80f IC=3.3
+Mpch_1_23 rbl1_23 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_23 rbl1_23 0 80f IC=3.3
+Mpch_0_24 rbl0_24 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_24 rbl0_24 0 80f IC=3.3
+Mpch_1_24 rbl1_24 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_24 rbl1_24 0 80f IC=3.3
+Mpch_0_25 rbl0_25 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_25 rbl0_25 0 80f IC=3.3
+Mpch_1_25 rbl1_25 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_25 rbl1_25 0 80f IC=3.3
+Mpch_0_26 rbl0_26 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_26 rbl0_26 0 80f IC=3.3
+Mpch_1_26 rbl1_26 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_26 rbl1_26 0 80f IC=3.3
+Mpch_0_27 rbl0_27 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_27 rbl0_27 0 80f IC=3.3
+Mpch_1_27 rbl1_27 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_27 rbl1_27 0 80f IC=3.3
+Mpch_0_28 rbl0_28 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_28 rbl0_28 0 80f IC=3.3
+Mpch_1_28 rbl1_28 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_28 rbl1_28 0 80f IC=3.3
+Mpch_0_29 rbl0_29 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_29 rbl0_29 0 80f IC=3.3
+Mpch_1_29 rbl1_29 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_29 rbl1_29 0 80f IC=3.3
+Mpch_0_30 rbl0_30 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_30 rbl0_30 0 80f IC=3.3
+Mpch_1_30 rbl1_30 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_30 rbl1_30 0 80f IC=3.3
+Mpch_0_31 rbl0_31 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_31 rbl0_31 0 80f IC=3.3
+Mpch_1_31 rbl1_31 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_31 rbl1_31 0 80f IC=3.3
+Mpch_0_32 rbl0_32 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_32 rbl0_32 0 80f IC=3.3
+Mpch_1_32 rbl1_32 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_32 rbl1_32 0 80f IC=3.3
+Mpch_0_33 rbl0_33 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_33 rbl0_33 0 80f IC=3.3
+Mpch_1_33 rbl1_33 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_33 rbl1_33 0 80f IC=3.3
+Mpch_0_34 rbl0_34 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_34 rbl0_34 0 80f IC=3.3
+Mpch_1_34 rbl1_34 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_34 rbl1_34 0 80f IC=3.3
+Mpch_0_35 rbl0_35 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_35 rbl0_35 0 80f IC=3.3
+Mpch_1_35 rbl1_35 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_35 rbl1_35 0 80f IC=3.3
+Mpch_0_36 rbl0_36 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_36 rbl0_36 0 80f IC=3.3
+Mpch_1_36 rbl1_36 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_36 rbl1_36 0 80f IC=3.3
+Mpch_0_37 rbl0_37 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_37 rbl0_37 0 80f IC=3.3
+Mpch_1_37 rbl1_37 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_37 rbl1_37 0 80f IC=3.3
+Mpch_0_38 rbl0_38 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_38 rbl0_38 0 80f IC=3.3
+Mpch_1_38 rbl1_38 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_38 rbl1_38 0 80f IC=3.3
+Mpch_0_39 rbl0_39 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_39 rbl0_39 0 80f IC=3.3
+Mpch_1_39 rbl1_39 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_39 rbl1_39 0 80f IC=3.3
+Mpch_0_40 rbl0_40 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_40 rbl0_40 0 80f IC=3.3
+Mpch_1_40 rbl1_40 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_40 rbl1_40 0 80f IC=3.3
+Mpch_0_41 rbl0_41 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_41 rbl0_41 0 80f IC=3.3
+Mpch_1_41 rbl1_41 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_41 rbl1_41 0 80f IC=3.3
+Mpch_0_42 rbl0_42 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_42 rbl0_42 0 80f IC=3.3
+Mpch_1_42 rbl1_42 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_42 rbl1_42 0 80f IC=3.3
+Mpch_0_43 rbl0_43 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_43 rbl0_43 0 80f IC=3.3
+Mpch_1_43 rbl1_43 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_43 rbl1_43 0 80f IC=3.3
+Mpch_0_44 rbl0_44 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_44 rbl0_44 0 80f IC=3.3
+Mpch_1_44 rbl1_44 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_44 rbl1_44 0 80f IC=3.3
+Mpch_0_45 rbl0_45 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_45 rbl0_45 0 80f IC=3.3
+Mpch_1_45 rbl1_45 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_45 rbl1_45 0 80f IC=3.3
+Mpch_0_46 rbl0_46 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_46 rbl0_46 0 80f IC=3.3
+Mpch_1_46 rbl1_46 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_46 rbl1_46 0 80f IC=3.3
+Mpch_0_47 rbl0_47 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_47 rbl0_47 0 80f IC=3.3
+Mpch_1_47 rbl1_47 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_47 rbl1_47 0 80f IC=3.3
+Mpch_0_48 rbl0_48 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_48 rbl0_48 0 80f IC=3.3
+Mpch_1_48 rbl1_48 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_48 rbl1_48 0 80f IC=3.3
+Mpch_0_49 rbl0_49 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_49 rbl0_49 0 80f IC=3.3
+Mpch_1_49 rbl1_49 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_49 rbl1_49 0 80f IC=3.3
+Mpch_0_50 rbl0_50 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_50 rbl0_50 0 80f IC=3.3
+Mpch_1_50 rbl1_50 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_50 rbl1_50 0 80f IC=3.3
+Mpch_0_51 rbl0_51 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_51 rbl0_51 0 80f IC=3.3
+Mpch_1_51 rbl1_51 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_51 rbl1_51 0 80f IC=3.3
+Mpch_0_52 rbl0_52 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_52 rbl0_52 0 80f IC=3.3
+Mpch_1_52 rbl1_52 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_52 rbl1_52 0 80f IC=3.3
+Mpch_0_53 rbl0_53 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_53 rbl0_53 0 80f IC=3.3
+Mpch_1_53 rbl1_53 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_53 rbl1_53 0 80f IC=3.3
+Mpch_0_54 rbl0_54 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_54 rbl0_54 0 80f IC=3.3
+Mpch_1_54 rbl1_54 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_54 rbl1_54 0 80f IC=3.3
+Mpch_0_55 rbl0_55 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_55 rbl0_55 0 80f IC=3.3
+Mpch_1_55 rbl1_55 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_55 rbl1_55 0 80f IC=3.3
+Mpch_0_56 rbl0_56 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_56 rbl0_56 0 80f IC=3.3
+Mpch_1_56 rbl1_56 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_56 rbl1_56 0 80f IC=3.3
+Mpch_0_57 rbl0_57 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_57 rbl0_57 0 80f IC=3.3
+Mpch_1_57 rbl1_57 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_57 rbl1_57 0 80f IC=3.3
+Mpch_0_58 rbl0_58 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_58 rbl0_58 0 80f IC=3.3
+Mpch_1_58 rbl1_58 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_58 rbl1_58 0 80f IC=3.3
+Mpch_0_59 rbl0_59 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_59 rbl0_59 0 80f IC=3.3
+Mpch_1_59 rbl1_59 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_59 rbl1_59 0 80f IC=3.3
+Mpch_0_60 rbl0_60 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_60 rbl0_60 0 80f IC=3.3
+Mpch_1_60 rbl1_60 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_60 rbl1_60 0 80f IC=3.3
+Mpch_0_61 rbl0_61 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_61 rbl0_61 0 80f IC=3.3
+Mpch_1_61 rbl1_61 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_61 rbl1_61 0 80f IC=3.3
+Mpch_0_62 rbl0_62 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_62 rbl0_62 0 80f IC=3.3
+Mpch_1_62 rbl1_62 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_62 rbl1_62 0 80f IC=3.3
+Mpch_0_63 rbl0_63 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_63 rbl0_63 0 80f IC=3.3
+Mpch_1_63 rbl1_63 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_63 rbl1_63 0 80f IC=3.3
+Mpch_0_64 rbl0_64 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_64 rbl0_64 0 80f IC=3.3
+Mpch_1_64 rbl1_64 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_64 rbl1_64 0 80f IC=3.3
+Mpch_0_65 rbl0_65 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_65 rbl0_65 0 80f IC=3.3
+Mpch_1_65 rbl1_65 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_65 rbl1_65 0 80f IC=3.3
+Mpch_0_66 rbl0_66 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_66 rbl0_66 0 80f IC=3.3
+Mpch_1_66 rbl1_66 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_66 rbl1_66 0 80f IC=3.3
+Mpch_0_67 rbl0_67 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_67 rbl0_67 0 80f IC=3.3
+Mpch_1_67 rbl1_67 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_67 rbl1_67 0 80f IC=3.3
+Mpch_0_68 rbl0_68 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_68 rbl0_68 0 80f IC=3.3
+Mpch_1_68 rbl1_68 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_68 rbl1_68 0 80f IC=3.3
+Mpch_0_69 rbl0_69 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_69 rbl0_69 0 80f IC=3.3
+Mpch_1_69 rbl1_69 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_69 rbl1_69 0 80f IC=3.3
+Mpch_0_70 rbl0_70 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_70 rbl0_70 0 80f IC=3.3
+Mpch_1_70 rbl1_70 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_70 rbl1_70 0 80f IC=3.3
+Mpch_0_71 rbl0_71 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_71 rbl0_71 0 80f IC=3.3
+Mpch_1_71 rbl1_71 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_71 rbl1_71 0 80f IC=3.3
+Mpch_0_72 rbl0_72 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_72 rbl0_72 0 80f IC=3.3
+Mpch_1_72 rbl1_72 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_72 rbl1_72 0 80f IC=3.3
+Mpch_0_73 rbl0_73 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_73 rbl0_73 0 80f IC=3.3
+Mpch_1_73 rbl1_73 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_73 rbl1_73 0 80f IC=3.3
+Mpch_0_74 rbl0_74 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_74 rbl0_74 0 80f IC=3.3
+Mpch_1_74 rbl1_74 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_74 rbl1_74 0 80f IC=3.3
+Mpch_0_75 rbl0_75 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_75 rbl0_75 0 80f IC=3.3
+Mpch_1_75 rbl1_75 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_75 rbl1_75 0 80f IC=3.3
+Mpch_0_76 rbl0_76 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_76 rbl0_76 0 80f IC=3.3
+Mpch_1_76 rbl1_76 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_76 rbl1_76 0 80f IC=3.3
+Mpch_0_77 rbl0_77 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_77 rbl0_77 0 80f IC=3.3
+Mpch_1_77 rbl1_77 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_77 rbl1_77 0 80f IC=3.3
+Mpch_0_78 rbl0_78 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_0_78 rbl0_78 0 80f IC=3.3
+Mpch_1_78 rbl1_78 pch_n vdd vdd pfet_03v3 L=0.28u W=12u
+Crbl_1_78 rbl1_78 0 80f IC=3.3
+Xarray bl_0 bl_1 bl_10 bl_11 bl_12 bl_13 bl_14 bl_15 bl_16 bl_17 bl_18 bl_19 bl_2 bl_20 bl_21 bl_22 bl_23 bl_24 bl_25 bl_26 bl_27 bl_28 bl_29 bl_3 bl_30 bl_31 bl_32 bl_33 bl_34 bl_35 bl_36 bl_37 bl_38 bl_39 bl_4 bl_40 bl_41 bl_42 bl_43 bl_44 bl_45 bl_46 bl_47 bl_48 bl_49 bl_5 bl_50 bl_51 bl_52 bl_53 bl_54 bl_55 bl_56 bl_57 bl_58 bl_59 bl_6 bl_60 bl_61 bl_62 bl_63 bl_64 bl_65 bl_66 bl_67 bl_68 bl_69 bl_7 bl_70 bl_71 bl_72 bl_73 bl_74 bl_75 bl_76 bl_77 bl_78 bl_8 bl_9 br_0 br_1 br_10 br_11 br_12 br_13 br_14 br_15 br_16 br_17 br_18 br_19 br_2 br_20 br_21 br_22 br_23 br_24 br_25 br_26 br_27 br_28 br_29 br_3 br_30 br_31 br_32 br_33 br_34 br_35 br_36 br_37 br_38 br_39 br_4 br_40 br_41 br_42 br_43 br_44 br_45 br_46 br_47 br_48 br_49 br_5 br_50 br_51 br_52 br_53 br_54 br_55 br_56 br_57 br_58 br_59 br_6 br_60 br_61 br_62 br_63 br_64 br_65 br_66 br_67 br_68 br_69 br_7 br_70 br_71 br_72 br_73 br_74 br_75 br_76 br_77 br_78 br_8 br_9 rbl0_0 rbl0_1 rbl0_10 rbl0_11 rbl0_12 rbl0_13 rbl0_14 rbl0_15 rbl0_16 rbl0_17 rbl0_18 rbl0_19 rbl0_2 rbl0_20 rbl0_21 rbl0_22 rbl0_23 rbl0_24 rbl0_25 rbl0_26 rbl0_27 rbl0_28 rbl0_29 rbl0_3 rbl0_30 rbl0_31 rbl0_32 rbl0_33 rbl0_34 rbl0_35 rbl0_36 rbl0_37 rbl0_38 rbl0_39 rbl0_4 rbl0_40 rbl0_41 rbl0_42 rbl0_43 rbl0_44 rbl0_45 rbl0_46 rbl0_47 rbl0_48 rbl0_49 rbl0_5 rbl0_50 rbl0_51 rbl0_52 rbl0_53 rbl0_54 rbl0_55 rbl0_56 rbl0_57 rbl0_58 rbl0_59 rbl0_6 rbl0_60 rbl0_61 rbl0_62 rbl0_63 rbl0_64 rbl0_65 rbl0_66 rbl0_67 rbl0_68 rbl0_69 rbl0_7 rbl0_70 rbl0_71 rbl0_72 rbl0_73 rbl0_74 rbl0_75 rbl0_76 rbl0_77 rbl0_78 rbl0_8 rbl0_9 rbl1_0 rbl1_1 rbl1_10 rbl1_11 rbl1_12 rbl1_13 rbl1_14 rbl1_15 rbl1_16 rbl1_17 rbl1_18 rbl1_19 rbl1_2 rbl1_20 rbl1_21 rbl1_22 rbl1_23 rbl1_24 rbl1_25 rbl1_26 rbl1_27 rbl1_28 rbl1_29 rbl1_3 rbl1_30 rbl1_31 rbl1_32 rbl1_33 rbl1_34 rbl1_35 rbl1_36 rbl1_37 rbl1_38 rbl1_39 rbl1_4 rbl1_40 rbl1_41 rbl1_42 rbl1_43 rbl1_44 rbl1_45 rbl1_46 rbl1_47 rbl1_48 rbl1_49 rbl1_5 rbl1_50 rbl1_51 rbl1_52 rbl1_53 rbl1_54 rbl1_55 rbl1_56 rbl1_57 rbl1_58 rbl1_59 rbl1_6 rbl1_60 rbl1_61 rbl1_62 rbl1_63 rbl1_64 rbl1_65 rbl1_66 rbl1_67 rbl1_68 rbl1_69 rbl1_7 rbl1_70 rbl1_71 rbl1_72 rbl1_73 rbl1_74 rbl1_75 rbl1_76 rbl1_77 rbl1_78 rbl1_8 rbl1_9 rwl0_0 rwl0_1 rwl0_10 rwl0_11 rwl0_12 rwl0_13 rwl0_14 rwl0_15 rwl0_16 rwl0_17 rwl0_18 rwl0_19 rwl0_2 rwl0_20 rwl0_21 rwl0_22 rwl0_23 rwl0_24 rwl0_25 rwl0_26 rwl0_27 rwl0_28 rwl0_29 rwl0_3 rwl0_30 rwl0_31 rwl0_32 rwl0_33 rwl0_34 rwl0_35 rwl0_36 rwl0_37 rwl0_38 rwl0_39 rwl0_4 rwl0_40 rwl0_41 rwl0_42 rwl0_43 rwl0_44 rwl0_45 rwl0_46 rwl0_47 rwl0_48 rwl0_49 rwl0_5 rwl0_50 rwl0_51 rwl0_52 rwl0_53 rwl0_54 rwl0_55 rwl0_56 rwl0_57 rwl0_58 rwl0_59 rwl0_6 rwl0_60 rwl0_61 rwl0_62 rwl0_63 rwl0_7 rwl0_8 rwl0_9 rwl1_0 rwl1_1 rwl1_10 rwl1_11 rwl1_12 rwl1_13 rwl1_14 rwl1_15 rwl1_16 rwl1_17 rwl1_18 rwl1_19 rwl1_2 rwl1_20 rwl1_21 rwl1_22 rwl1_23 rwl1_24 rwl1_25 rwl1_26 rwl1_27 rwl1_28 rwl1_29 rwl1_3 rwl1_30 rwl1_31 rwl1_32 rwl1_33 rwl1_34 rwl1_35 rwl1_36 rwl1_37 rwl1_38 rwl1_39 rwl1_4 rwl1_40 rwl1_41 rwl1_42 rwl1_43 rwl1_44 rwl1_45 rwl1_46 rwl1_47 rwl1_48 rwl1_49 rwl1_5 rwl1_50 rwl1_51 rwl1_52 rwl1_53 rwl1_54 rwl1_55 rwl1_56 rwl1_57 rwl1_58 rwl1_59 rwl1_6 rwl1_60 rwl1_61 rwl1_62 rwl1_63 rwl1_7 rwl1_8 rwl1_9 vdd 0 wl_0 wl_1 wl_10 wl_11 wl_12 wl_13 wl_14 wl_15 wl_16 wl_17 wl_18 wl_19 wl_2 wl_20 wl_21 wl_22 wl_23 wl_24 wl_25 wl_26 wl_27 wl_28 wl_29 wl_3 wl_30 wl_31 wl_32 wl_33 wl_34 wl_35 wl_36 wl_37 wl_38 wl_39 wl_4 wl_40 wl_41 wl_42 wl_43 wl_44 wl_45 wl_46 wl_47 wl_48 wl_49 wl_5 wl_50 wl_51 wl_52 wl_53 wl_54 wl_55 wl_56 wl_57 wl_58 wl_59 wl_6 wl_60 wl_61 wl_62 wl_63 wl_7 wl_8 wl_9 gf180_cache_way_array_64x79
+.control
+set noaskquit
+tran 5p 3.400n
+meas tran m_p0_r0_c0 find v(rbl0_0) at=2.770n
+meas tran m_p1_r63_c0 find v(rbl1_0) at=2.770n
+meas tran m_p0_r0_c1 find v(rbl0_1) at=2.770n
+meas tran m_p1_r63_c1 find v(rbl1_1) at=2.770n
+meas tran m_p0_r0_c2 find v(rbl0_2) at=2.770n
+meas tran m_p1_r63_c2 find v(rbl1_2) at=2.770n
+meas tran m_p0_r0_c3 find v(rbl0_3) at=2.770n
+meas tran m_p1_r63_c3 find v(rbl1_3) at=2.770n
+meas tran m_p0_r0_c4 find v(rbl0_4) at=2.770n
+meas tran m_p1_r63_c4 find v(rbl1_4) at=2.770n
+meas tran m_p0_r0_c5 find v(rbl0_5) at=2.770n
+meas tran m_p1_r63_c5 find v(rbl1_5) at=2.770n
+meas tran m_p0_r0_c6 find v(rbl0_6) at=2.770n
+meas tran m_p1_r63_c6 find v(rbl1_6) at=2.770n
+meas tran m_p0_r0_c7 find v(rbl0_7) at=2.770n
+meas tran m_p1_r63_c7 find v(rbl1_7) at=2.770n
+meas tran m_p0_r0_c8 find v(rbl0_8) at=2.770n
+meas tran m_p1_r63_c8 find v(rbl1_8) at=2.770n
+meas tran m_p0_r0_c9 find v(rbl0_9) at=2.770n
+meas tran m_p1_r63_c9 find v(rbl1_9) at=2.770n
+meas tran m_p0_r0_c10 find v(rbl0_10) at=2.770n
+meas tran m_p1_r63_c10 find v(rbl1_10) at=2.770n
+meas tran m_p0_r0_c11 find v(rbl0_11) at=2.770n
+meas tran m_p1_r63_c11 find v(rbl1_11) at=2.770n
+meas tran m_p0_r0_c12 find v(rbl0_12) at=2.770n
+meas tran m_p1_r63_c12 find v(rbl1_12) at=2.770n
+meas tran m_p0_r0_c13 find v(rbl0_13) at=2.770n
+meas tran m_p1_r63_c13 find v(rbl1_13) at=2.770n
+meas tran m_p0_r0_c14 find v(rbl0_14) at=2.770n
+meas tran m_p1_r63_c14 find v(rbl1_14) at=2.770n
+meas tran m_p0_r0_c15 find v(rbl0_15) at=2.770n
+meas tran m_p1_r63_c15 find v(rbl1_15) at=2.770n
+meas tran m_p0_r0_c16 find v(rbl0_16) at=2.770n
+meas tran m_p1_r63_c16 find v(rbl1_16) at=2.770n
+meas tran m_p0_r0_c17 find v(rbl0_17) at=2.770n
+meas tran m_p1_r63_c17 find v(rbl1_17) at=2.770n
+meas tran m_p0_r0_c18 find v(rbl0_18) at=2.770n
+meas tran m_p1_r63_c18 find v(rbl1_18) at=2.770n
+meas tran m_p0_r0_c19 find v(rbl0_19) at=2.770n
+meas tran m_p1_r63_c19 find v(rbl1_19) at=2.770n
+meas tran m_p0_r0_c20 find v(rbl0_20) at=2.770n
+meas tran m_p1_r63_c20 find v(rbl1_20) at=2.770n
+meas tran m_p0_r0_c21 find v(rbl0_21) at=2.770n
+meas tran m_p1_r63_c21 find v(rbl1_21) at=2.770n
+meas tran m_p0_r0_c22 find v(rbl0_22) at=2.770n
+meas tran m_p1_r63_c22 find v(rbl1_22) at=2.770n
+meas tran m_p0_r0_c23 find v(rbl0_23) at=2.770n
+meas tran m_p1_r63_c23 find v(rbl1_23) at=2.770n
+meas tran m_p0_r0_c24 find v(rbl0_24) at=2.770n
+meas tran m_p1_r63_c24 find v(rbl1_24) at=2.770n
+meas tran m_p0_r0_c25 find v(rbl0_25) at=2.770n
+meas tran m_p1_r63_c25 find v(rbl1_25) at=2.770n
+meas tran m_p0_r0_c26 find v(rbl0_26) at=2.770n
+meas tran m_p1_r63_c26 find v(rbl1_26) at=2.770n
+meas tran m_p0_r0_c27 find v(rbl0_27) at=2.770n
+meas tran m_p1_r63_c27 find v(rbl1_27) at=2.770n
+meas tran m_p0_r0_c28 find v(rbl0_28) at=2.770n
+meas tran m_p1_r63_c28 find v(rbl1_28) at=2.770n
+meas tran m_p0_r0_c29 find v(rbl0_29) at=2.770n
+meas tran m_p1_r63_c29 find v(rbl1_29) at=2.770n
+meas tran m_p0_r0_c30 find v(rbl0_30) at=2.770n
+meas tran m_p1_r63_c30 find v(rbl1_30) at=2.770n
+meas tran m_p0_r0_c31 find v(rbl0_31) at=2.770n
+meas tran m_p1_r63_c31 find v(rbl1_31) at=2.770n
+meas tran m_p0_r0_c32 find v(rbl0_32) at=2.770n
+meas tran m_p1_r63_c32 find v(rbl1_32) at=2.770n
+meas tran m_p0_r0_c33 find v(rbl0_33) at=2.770n
+meas tran m_p1_r63_c33 find v(rbl1_33) at=2.770n
+meas tran m_p0_r0_c34 find v(rbl0_34) at=2.770n
+meas tran m_p1_r63_c34 find v(rbl1_34) at=2.770n
+meas tran m_p0_r0_c35 find v(rbl0_35) at=2.770n
+meas tran m_p1_r63_c35 find v(rbl1_35) at=2.770n
+meas tran m_p0_r0_c36 find v(rbl0_36) at=2.770n
+meas tran m_p1_r63_c36 find v(rbl1_36) at=2.770n
+meas tran m_p0_r0_c37 find v(rbl0_37) at=2.770n
+meas tran m_p1_r63_c37 find v(rbl1_37) at=2.770n
+meas tran m_p0_r0_c38 find v(rbl0_38) at=2.770n
+meas tran m_p1_r63_c38 find v(rbl1_38) at=2.770n
+meas tran m_p0_r0_c39 find v(rbl0_39) at=2.770n
+meas tran m_p1_r63_c39 find v(rbl1_39) at=2.770n
+meas tran m_p0_r0_c40 find v(rbl0_40) at=2.770n
+meas tran m_p1_r63_c40 find v(rbl1_40) at=2.770n
+meas tran m_p0_r0_c41 find v(rbl0_41) at=2.770n
+meas tran m_p1_r63_c41 find v(rbl1_41) at=2.770n
+meas tran m_p0_r0_c42 find v(rbl0_42) at=2.770n
+meas tran m_p1_r63_c42 find v(rbl1_42) at=2.770n
+meas tran m_p0_r0_c43 find v(rbl0_43) at=2.770n
+meas tran m_p1_r63_c43 find v(rbl1_43) at=2.770n
+meas tran m_p0_r0_c44 find v(rbl0_44) at=2.770n
+meas tran m_p1_r63_c44 find v(rbl1_44) at=2.770n
+meas tran m_p0_r0_c45 find v(rbl0_45) at=2.770n
+meas tran m_p1_r63_c45 find v(rbl1_45) at=2.770n
+meas tran m_p0_r0_c46 find v(rbl0_46) at=2.770n
+meas tran m_p1_r63_c46 find v(rbl1_46) at=2.770n
+meas tran m_p0_r0_c47 find v(rbl0_47) at=2.770n
+meas tran m_p1_r63_c47 find v(rbl1_47) at=2.770n
+meas tran m_p0_r0_c48 find v(rbl0_48) at=2.770n
+meas tran m_p1_r63_c48 find v(rbl1_48) at=2.770n
+meas tran m_p0_r0_c49 find v(rbl0_49) at=2.770n
+meas tran m_p1_r63_c49 find v(rbl1_49) at=2.770n
+meas tran m_p0_r0_c50 find v(rbl0_50) at=2.770n
+meas tran m_p1_r63_c50 find v(rbl1_50) at=2.770n
+meas tran m_p0_r0_c51 find v(rbl0_51) at=2.770n
+meas tran m_p1_r63_c51 find v(rbl1_51) at=2.770n
+meas tran m_p0_r0_c52 find v(rbl0_52) at=2.770n
+meas tran m_p1_r63_c52 find v(rbl1_52) at=2.770n
+meas tran m_p0_r0_c53 find v(rbl0_53) at=2.770n
+meas tran m_p1_r63_c53 find v(rbl1_53) at=2.770n
+meas tran m_p0_r0_c54 find v(rbl0_54) at=2.770n
+meas tran m_p1_r63_c54 find v(rbl1_54) at=2.770n
+meas tran m_p0_r0_c55 find v(rbl0_55) at=2.770n
+meas tran m_p1_r63_c55 find v(rbl1_55) at=2.770n
+meas tran m_p0_r0_c56 find v(rbl0_56) at=2.770n
+meas tran m_p1_r63_c56 find v(rbl1_56) at=2.770n
+meas tran m_p0_r0_c57 find v(rbl0_57) at=2.770n
+meas tran m_p1_r63_c57 find v(rbl1_57) at=2.770n
+meas tran m_p0_r0_c58 find v(rbl0_58) at=2.770n
+meas tran m_p1_r63_c58 find v(rbl1_58) at=2.770n
+meas tran m_p0_r0_c59 find v(rbl0_59) at=2.770n
+meas tran m_p1_r63_c59 find v(rbl1_59) at=2.770n
+meas tran m_p0_r0_c60 find v(rbl0_60) at=2.770n
+meas tran m_p1_r63_c60 find v(rbl1_60) at=2.770n
+meas tran m_p0_r0_c61 find v(rbl0_61) at=2.770n
+meas tran m_p1_r63_c61 find v(rbl1_61) at=2.770n
+meas tran m_p0_r0_c62 find v(rbl0_62) at=2.770n
+meas tran m_p1_r63_c62 find v(rbl1_62) at=2.770n
+meas tran m_p0_r0_c63 find v(rbl0_63) at=2.770n
+meas tran m_p1_r63_c63 find v(rbl1_63) at=2.770n
+meas tran m_p0_r0_c64 find v(rbl0_64) at=2.770n
+meas tran m_p1_r63_c64 find v(rbl1_64) at=2.770n
+meas tran m_p0_r0_c65 find v(rbl0_65) at=2.770n
+meas tran m_p1_r63_c65 find v(rbl1_65) at=2.770n
+meas tran m_p0_r0_c66 find v(rbl0_66) at=2.770n
+meas tran m_p1_r63_c66 find v(rbl1_66) at=2.770n
+meas tran m_p0_r0_c67 find v(rbl0_67) at=2.770n
+meas tran m_p1_r63_c67 find v(rbl1_67) at=2.770n
+meas tran m_p0_r0_c68 find v(rbl0_68) at=2.770n
+meas tran m_p1_r63_c68 find v(rbl1_68) at=2.770n
+meas tran m_p0_r0_c69 find v(rbl0_69) at=2.770n
+meas tran m_p1_r63_c69 find v(rbl1_69) at=2.770n
+meas tran m_p0_r0_c70 find v(rbl0_70) at=2.770n
+meas tran m_p1_r63_c70 find v(rbl1_70) at=2.770n
+meas tran m_p0_r0_c71 find v(rbl0_71) at=2.770n
+meas tran m_p1_r63_c71 find v(rbl1_71) at=2.770n
+meas tran m_p0_r0_c72 find v(rbl0_72) at=2.770n
+meas tran m_p1_r63_c72 find v(rbl1_72) at=2.770n
+meas tran m_p0_r0_c73 find v(rbl0_73) at=2.770n
+meas tran m_p1_r63_c73 find v(rbl1_73) at=2.770n
+meas tran m_p0_r0_c74 find v(rbl0_74) at=2.770n
+meas tran m_p1_r63_c74 find v(rbl1_74) at=2.770n
+meas tran m_p0_r0_c75 find v(rbl0_75) at=2.770n
+meas tran m_p1_r63_c75 find v(rbl1_75) at=2.770n
+meas tran m_p0_r0_c76 find v(rbl0_76) at=2.770n
+meas tran m_p1_r63_c76 find v(rbl1_76) at=2.770n
+meas tran m_p0_r0_c77 find v(rbl0_77) at=2.770n
+meas tran m_p1_r63_c77 find v(rbl1_77) at=2.770n
+meas tran m_p0_r0_c78 find v(rbl0_78) at=2.770n
+meas tran m_p1_r63_c78 find v(rbl1_78) at=2.770n
+quit
+.endc
+.end

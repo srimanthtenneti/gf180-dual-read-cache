@@ -1,0 +1,20 @@
+
+Note: Compatibility modes selected: hs a
+
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Circuit: GF180 StrongARM SA sizing sweep: SS -25C 3.3V, 50mV margin
+
+Doing analysis at TEMP = -25.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+
+No. of Data Rows : 8014
+tsen                =  1.010000e-09
+td0                 =  1.430915e-09
+td1                 =  1.398989e-09
+td2                 =  1.404241e-09
+td3                 =  1.463674e-09
+td4                 =  1.400796e-09
+ngspice-42 done

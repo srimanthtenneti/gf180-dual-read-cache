@@ -1,0 +1,57 @@
+.title Extracted GF180 10T cell plus dual latch SAs: SS -25C 3.3V 40fF
+.include /home/srimanth/cache_tile/layout/signoff_10t_compact_lvs_final_pitch/gf180_10t_dualread_compact.cir
+.include /home/srimanth/cache_tile/sense_amp/gf180_singleended_latch_sa.spice
+.include /home/srimanth/cache_tile/sense_amp/gf180_tracking_rbl_reference.spice
+.include /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice nfet_03v3_s
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice pfet_03v3_s
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice noise_corner
+.temp -25
+Vvdd vdd 0 3.3
+
+* Establish both stored polarities with write wordline initially asserted.
+Vbl1 bl1 0 3.3
+Vbr1 br1 0 0
+Vbl0 bl0 0 0
+Vbr0 br0 0 3.3
+Vwl wl 0 PULSE(3.3 0 400p 20p 20p 10n 20n)
+
+* Both independent read ports activate together.  Sense enable follows later.
+Vrwl0 rwl0 0 PULSE(0 3.3 1n 20p 20p 1.5n 4n)
+Vrwl1 rwl1 0 PULSE(0 3.3 1n 20p 20p 1.5n 4n)
+Vsen sen 0 PULSE(0 3.3 1.12n 20p 20p 1n 4n)
+
+Xcell_q1 bl1 br1 rbl10 rbl11 rwl0 rwl1 vdd 0 wl gf180_sram10t_2r_compact
+Xcell_q0 bl0 br0 rbl00 rbl01 rwl0 rwl1 vdd 0 wl gf180_sram10t_2r_compact
+
+* 40 fF column loads on every data and matched reference bitline.
+Crbl10 rbl10 0 40f IC=3.3
+Crbl11 rbl11 0 40f IC=3.3
+Crbl00 rbl00 0 40f IC=3.3
+Crbl01 rbl01 0 40f IC=3.3
+Cref10 rbl_ref10 0 40f IC=3.3
+Cref11 rbl_ref11 0 40f IC=3.3
+Cref00 rbl_ref00 0 40f IC=3.3
+Cref01 rbl_ref01 0 40f IC=3.3
+Xref10 rbl_ref10 rwl0 vdd 0 gf180_tracking_rbl_ref
+Xref11 rbl_ref11 rwl1 vdd 0 gf180_tracking_rbl_ref
+Xref00 rbl_ref00 rwl0 vdd 0 gf180_tracking_rbl_ref
+Xref01 rbl_ref01 rwl1 vdd 0 gf180_tracking_rbl_ref
+
+* One sense amplifier per independent read port and per test polarity.
+Xsa10 rbl10 rbl_ref10 sen dout10 doutb10 vdd 0 gf180_se_latch_sa
+Xsa11 rbl11 rbl_ref11 sen dout11 doutb11 vdd 0 gf180_se_latch_sa
+Xsa00 rbl00 rbl_ref00 sen dout00 doutb00 vdd 0 gf180_se_latch_sa
+Xsa01 rbl01 rbl_ref01 sen dout01 doutb01 vdd 0 gf180_se_latch_sa
+Cdout10 dout10 0 20f
+Cdout11 dout11 0 20f
+Cdout00 dout00 0 20f
+Cdout01 dout01 0 20f
+
+.control
+set noaskquit
+tran 0.5p 3n uic
+wrdata /home/srimanth/cache_tile/sense_amp/extracted_cell_dual_sa_ss_m25_40ff_waveforms.dat time v(rwl0) v(sen) v(rbl10) v(rbl00) v(rbl_ref10) v(dout10) v(dout00) v(dout11) v(dout01)
+quit
+.endc
+.end

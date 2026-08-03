@@ -1,0 +1,14 @@
+
+Note: Compatibility modes selected: hs a
+
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Circuit: GF180 boosted single-ended SA standalone: SS -25C 3.3V
+
+Doing analysis at TEMP = -25.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+
+No. of Data Rows : 6420
+ngspice-42 done

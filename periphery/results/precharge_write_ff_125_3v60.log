@@ -1,0 +1,23 @@
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+Using KLU as Direct Linear Solver
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: custom precharge and write driver ff_125_3v60
+
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+ Reference value :  1.42725e-09
+ Reference value :  2.81625e-09
+No. of Data Rows : 6032
+pch50               =  1.010000e-09
+rbl90               =  1.088388e-09
+precharge_delay     =  7.838839e-11 targ=  1.088388e-09 trig=  1.010000e-09
+d50                 =  1.510000e-09
+bl90                =  1.705752e-09
+br10                =  1.620348e-09
+write_bl_delay      =  1.957523e-10 targ=  1.705752e-09 trig=  1.510000e-09
+write_br_delay      =  1.103478e-10 targ=  1.620348e-09 trig=  1.510000e-09
+ngspice-42 done

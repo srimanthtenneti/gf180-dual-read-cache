@@ -1,0 +1,17 @@
+
+Note: Compatibility modes selected: hs a
+
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Circuit: GF180 compact extracted 10T dual-read SRAM: write/read Q=0
+
+Doing analysis at TEMP = 25.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+Using transient initial conditions
+
+No. of Data Rows : 433
+rbl0_q0             =  3.159966e+00
+rbl1_q0             =  3.159966e+00
+ngspice-42 done

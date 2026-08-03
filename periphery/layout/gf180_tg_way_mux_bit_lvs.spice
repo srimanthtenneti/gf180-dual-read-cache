@@ -1,0 +1,10 @@
+.SUBCKT gf180_tg_way_mux_bit d0 d1 d2 d3 h0 h0n h1 h1n h2 h2n h3 h3n q vdd vss
+Mn0 q h0 d0 vss nfet_03v3 L=0.28u W=3u
+Mp0 q h0n d0 vdd pfet_03v3 L=0.28u W=6u
+Mn1 q h1 d1 vss nfet_03v3 L=0.28u W=3u
+Mp1 q h1n d1 vdd pfet_03v3 L=0.28u W=6u
+Mn2 q h2 d2 vss nfet_03v3 L=0.28u W=3u
+Mp2 q h2n d2 vdd pfet_03v3 L=0.28u W=6u
+Mn3 q h3 d3 vss nfet_03v3 L=0.28u W=3u
+Mp3 q h3n d3 vdd pfet_03v3 L=0.28u W=6u
+.ENDS gf180_tg_way_mux_bit

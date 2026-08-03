@@ -1,0 +1,15 @@
+
+Note: Compatibility modes selected: hs a
+
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Circuit: Extracted GF180 10T cell plus dual latch SAs: SS -25C 3.3V 40fF
+
+Doing analysis at TEMP = -25.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+Using transient initial conditions
+
+No. of Data Rows : 6046
+ngspice-42 done

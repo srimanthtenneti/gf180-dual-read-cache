@@ -1,0 +1,114 @@
+* Custom 3.3 V dynamic tag matchline and one-hot post-sense mux primitives.
+.include /home/srimanth/cache_tile/periphery/spice/gf180_3v3_decoder_critical_path.spice
+
+.subckt cache_nand2 a b zn vdd vss WN=2u WP=2u
+Mn0 zn a n0 vss nfet_03v3 L=0.28u W={WN}
+Mn1 n0 b vss vss nfet_03v3 L=0.28u W={WN}
+Mp0 zn a vdd vdd pfet_03v3 L=0.28u W={WP}
+Mp1 zn b vdd vdd pfet_03v3 L=0.28u W={WP}
+.ends cache_nand2
+
+.subckt cache_aoi22 a1 a2 b1 b2 zn vdd vss WN=1.5u WP=3u
+* zn = !((a1&a2) | (b1&b2))
+Mn0 zn a1 na vss nfet_03v3 L=0.28u W={WN}
+Mn1 na a2 vss vss nfet_03v3 L=0.28u W={WN}
+Mn2 zn b1 nb vss nfet_03v3 L=0.28u W={WN}
+Mn3 nb b2 vss vss nfet_03v3 L=0.28u W={WN}
+Mp0 p0 a1 vdd vdd pfet_03v3 L=0.28u W={WP}
+Mp1 zn a2 p0 vdd pfet_03v3 L=0.28u W={WP}
+Mp2 p1 b1 vdd vdd pfet_03v3 L=0.28u W={WP}
+Mp3 zn b2 p1 vdd pfet_03v3 L=0.28u W={WP}
+.ends cache_aoi22
+
+.subckt cache_way_mux_bit d0 d1 d2 d3 h0 h1 h2 h3 q vdd vss
+Xa0 d0 h0 d1 h1 n01 vdd vss cache_aoi22 WN=2u WP=4u
+Xa1 d2 h2 d3 h3 n23 vdd vss cache_aoi22 WN=2u WP=4u
+Xn n01 n23 q vdd vss cache_nand2 WN=4u WP=4u
+.ends cache_way_mux_bit
+
+.subckt cache_tg_way_mux_bit d0 d1 d2 d3 h0 h0n h1 h1n h2 h2n h3 h3n q vdd vss
+* One-hot transmission-gate selector.  The dynamic tag sense stage naturally
+* provides both hit and hit_n, avoiding an encoder or local inversion.
+Mn0 q h0 d0 vss nfet_03v3 L=0.28u W=3u
+Mp0 q h0n d0 vdd pfet_03v3 L=0.28u W=6u
+Mn1 q h1 d1 vss nfet_03v3 L=0.28u W=3u
+Mp1 q h1n d1 vdd pfet_03v3 L=0.28u W=6u
+Mn2 q h2 d2 vss nfet_03v3 L=0.28u W=3u
+Mp2 q h2n d2 vdd pfet_03v3 L=0.28u W=6u
+Mn3 q h3 d3 vss nfet_03v3 L=0.28u W=3u
+Mp3 q h3n d3 vdd pfet_03v3 L=0.28u W=6u
+.ends cache_tg_way_mux_bit
+
+.subckt cache_tag_matchline pch_n eval valid_n force_mismatch ml vdd vss ML_C=55f
+Mpch ml pch_n vdd vdd pfet_03v3 L=0.28u W=10u
+Meval eval_tail eval vss vss nfet_03v3 L=0.28u W=28u
+Mvalid ml valid_n eval_tail vss nfet_03v3 L=0.28u W=2u
+* Worst single mismatch path.
+Mma0 ml force_mismatch ma0 vss nfet_03v3 L=0.28u W=2u
+Mma1 ma0 force_mismatch eval_tail vss nfet_03v3 L=0.28u W=2u
+* Twenty-seven off paths preserve the drain and internal-node capacitance of
+* the full 14-bit dual-rail comparator.
+Moff00 ml vss noff00 vss nfet_03v3 L=0.28u W=2u
+Moff01 noff00 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff02 ml vss noff02 vss nfet_03v3 L=0.28u W=2u
+Moff03 noff02 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff04 ml vss noff04 vss nfet_03v3 L=0.28u W=2u
+Moff05 noff04 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff06 ml vss noff06 vss nfet_03v3 L=0.28u W=2u
+Moff07 noff06 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff08 ml vss noff08 vss nfet_03v3 L=0.28u W=2u
+Moff09 noff08 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff10 ml vss noff10 vss nfet_03v3 L=0.28u W=2u
+Moff11 noff10 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff12 ml vss noff12 vss nfet_03v3 L=0.28u W=2u
+Moff13 noff12 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff14 ml vss noff14 vss nfet_03v3 L=0.28u W=2u
+Moff15 noff14 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff16 ml vss noff16 vss nfet_03v3 L=0.28u W=2u
+Moff17 noff16 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff18 ml vss noff18 vss nfet_03v3 L=0.28u W=2u
+Moff19 noff18 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff20 ml vss noff20 vss nfet_03v3 L=0.28u W=2u
+Moff21 noff20 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff22 ml vss noff22 vss nfet_03v3 L=0.28u W=2u
+Moff23 noff22 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff24 ml vss noff24 vss nfet_03v3 L=0.28u W=2u
+Moff25 noff24 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff26 ml vss noff26 vss nfet_03v3 L=0.28u W=2u
+Moff27 noff26 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff28 ml vss noff28 vss nfet_03v3 L=0.28u W=2u
+Moff29 noff28 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff30 ml vss noff30 vss nfet_03v3 L=0.28u W=2u
+Moff31 noff30 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff32 ml vss noff32 vss nfet_03v3 L=0.28u W=2u
+Moff33 noff32 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff34 ml vss noff34 vss nfet_03v3 L=0.28u W=2u
+Moff35 noff34 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff36 ml vss noff36 vss nfet_03v3 L=0.28u W=2u
+Moff37 noff36 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff38 ml vss noff38 vss nfet_03v3 L=0.28u W=2u
+Moff39 noff38 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff40 ml vss noff40 vss nfet_03v3 L=0.28u W=2u
+Moff41 noff40 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff42 ml vss noff42 vss nfet_03v3 L=0.28u W=2u
+Moff43 noff42 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff44 ml vss noff44 vss nfet_03v3 L=0.28u W=2u
+Moff45 noff44 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff46 ml vss noff46 vss nfet_03v3 L=0.28u W=2u
+Moff47 noff46 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff48 ml vss noff48 vss nfet_03v3 L=0.28u W=2u
+Moff49 noff48 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff50 ml vss noff50 vss nfet_03v3 L=0.28u W=2u
+Moff51 noff50 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Moff52 ml vss noff52 vss nfet_03v3 L=0.28u W=2u
+Moff53 noff52 vss eval_tail vss nfet_03v3 L=0.28u W=2u
+Cml ml vss {ML_C}
+.ends cache_tag_matchline
+
+.subckt cache_tag_hit_lane ml sense hit vdd vss HIT_C=100f
+Xsense ml sense sense_n vdd vss cache_nand2 WN=4u WP=3u
+Xinv0 sense_n h0 vdd vss cache_inv WN=3u WP=6u
+Xinv1 h0 h1 vdd vss cache_inv WN=7u WP=14u
+Xinv2 h1 hit vdd vss cache_inv WN=20u WP=40u
+Chit hit vss {HIT_C}
+.ends cache_tag_hit_lane

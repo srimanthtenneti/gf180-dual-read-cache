@@ -1,0 +1,20 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 03/08/2026 10:52
+
+.SUBCKT gf180_cache_write_driver bl br d vdd vss wen wen_b
+M$1 \$11 d br vdd pfet_03v3 L=0.28U W=20U AS=5.56P AD=5.56P PS=27.56U PD=27.56U
+M$11 vdd wen_b \$11 vdd pfet_03v3 L=0.28U W=20U AS=5.56P AD=5.56P PS=27.56U
++ PD=27.56U
+M$21 vdd wen_b \$8 vdd pfet_03v3 L=0.28U W=20U AS=5.56P AD=5.56P PS=27.56U
++ PD=27.56U
+M$31 vdd d \$5 vdd pfet_03v3 L=0.28U W=10U AS=2.96P AD=2.96P PS=14.96U PD=14.96U
+M$36 \$8 \$5 bl vdd pfet_03v3 L=0.28U W=20U AS=5.56P AD=5.56P PS=27.56U
++ PD=27.56U
+M$46 vss wen \$10 vss nfet_03v3 L=0.28U W=10U AS=2.96P AD=2.96P PS=14.96U
++ PD=14.96U
+M$51 \$6 \$5 bl vss nfet_03v3 L=0.28U W=10U AS=2.96P AD=2.96P PS=14.96U
++ PD=14.96U
+M$56 \$10 d br vss nfet_03v3 L=0.28U W=10U AS=2.96P AD=2.96P PS=14.96U PD=14.96U
+M$61 vss d \$5 vss nfet_03v3 L=0.28U W=5U AS=1.48P AD=1.48P PS=8.96U PD=8.96U
+M$66 vss wen \$6 vss nfet_03v3 L=0.28U W=10U AS=2.96P AD=2.96P PS=14.96U
++ PD=14.96U
+.ENDS gf180_cache_write_driver

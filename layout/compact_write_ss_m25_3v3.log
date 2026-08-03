@@ -1,0 +1,15 @@
+
+Note: Compatibility modes selected: hs a
+
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Circuit: GF180 compact extracted 10T dual-read SRAM write timing: SS -25C, 3.3V
+
+Doing analysis at TEMP = -25.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+
+No. of Data Rows : 6050
+ASCII raw file "/home/srimanth/cache_tile/layout/compact_write_ss_m25_3v3.raw"
+ngspice-42 done

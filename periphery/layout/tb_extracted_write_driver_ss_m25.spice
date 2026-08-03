@@ -1,0 +1,44 @@
+.title GF180 extracted write-driver plus compact 10T cell: SS -25C 3.3V
+.include /home/srimanth/cache_tile/periphery/layout/signoff_write_driver_lvs/gf180_cache_write_driver.cir
+.include /home/srimanth/cache_tile/periphery/layout/gf180_10t_dualread_compact_probe.spice
+.include /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice nfet_03v3_s
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice pfet_03v3_s
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice noise_corner
+.temp -25
+
+Vvdd vdd 0 3.3
+Vd d 0 PWL(0 0 1.45n 0 1.50n 3.3 3n 3.3)
+Vwen wen 0 PWL(0 0 0.20n 0 0.22n 3.3 0.85n 3.3 0.87n 0
++ 1.70n 0 1.72n 3.3 2.35n 3.3 2.37n 0 3n 0)
+Vwenb wen_b 0 PWL(0 3.3 0.20n 3.3 0.22n 0 0.85n 0 0.87n 3.3
++ 1.70n 3.3 1.72n 0 2.35n 0 2.37n 3.3 3n 3.3)
+Vwl wl 0 PWL(0 0 0.30n 0 0.32n 3.3 0.75n 3.3 0.77n 0
++ 1.80n 0 1.82n 3.3 2.25n 3.3 2.27n 0 3n 0)
+Vrwl0 rwl0 0 0
+Vrwl1 rwl1 0 0
+
+* Extracted write-driver pin order: bl br d vdd vss wen wen_b.
+Xwr bl br d vdd 0 wen wen_b gf180_cache_write_driver
+* Probe wrapper preserves the exact extracted devices and exports Q/QB.
+Xcell bl br rbl0 rbl1 rwl0 rwl1 vdd 0 wl q qb gf180_sram10t_2r_compact_probe
+Cbl bl 0 40f IC=3.3
+Cbr br 0 40f IC=3.3
+Crbl0 rbl0 0 40f IC=3.3
+Crbl1 rbl1 0 40f IC=3.3
+.ic v(q)=3.3 v(qb)=0 v(bl)=3.3 v(br)=3.3
+
+.control
+set noaskquit
+tran 0.5p 3n uic
+meas tran q_after_write0 find v(q) at=1.20n
+meas tran qb_after_write0 find v(qb) at=1.20n
+meas tran q_after_write1 find v(q) at=2.70n
+meas tran qb_after_write1 find v(qb) at=2.70n
+meas tran write0_delay trig v(wl) val=1.65 rise=1 targ v(q) val=1.65 fall=1
+meas tran write1_delay trig v(wl) val=1.65 rise=2 targ v(q) val=1.65 rise=1
+wrdata /home/srimanth/cache_tile/periphery/layout/extracted_write_driver_ss_m25.dat \
++ time v(d) v(wen) v(wl) v(bl) v(br) v(q) v(qb)
+quit
+.endc
+.end

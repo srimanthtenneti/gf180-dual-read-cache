@@ -1,0 +1,5 @@
+corner,temperature_c,vdd_v,replica_eval_to_ml50_ps,replica_guard_ps,eval_to_hit50_ps,data_to_mux_out50_ps,mismatch_hit_max_mv,matchline_min_v,pass
+ss_m25_3v00,-25,3.0,410.9183,40.0,755.375,49.53864,0.07823334,3.026677,True
+ss_m25_3v30,-25,3.3,382.47790000000003,40.0,703.375,44.77641,0.08075568,3.329012,True
+tt_25_3v30,25,3.3,362.8546,40.0,660.702,40.7652,0.077087,3.334156,True
+ff_125_3v60,125,3.6,359.7809,40.0,644.3327,37.9169,0.1020516,3.644886,True

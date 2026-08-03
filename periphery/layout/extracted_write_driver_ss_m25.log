@@ -1,0 +1,21 @@
+
+Note: Compatibility modes selected: hs a
+
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Circuit: GF180 extracted write-driver plus compact 10T cell: SS -25C 3.3V
+
+Doing analysis at TEMP = -25.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+Using transient initial conditions
+
+No. of Data Rows : 6071
+q_after_write0      =  -7.646628e-08
+qb_after_write0     =  3.300000e+00
+q_after_write1      =  3.300007e+00
+qb_after_write1     =  2.060199e-06
+write0_delay        =  1.137005e-10 targ=  4.237005e-10 trig=  3.100000e-10
+write1_delay        =  1.778420e-10 targ=  1.987842e-09 trig=  1.810000e-09
+ngspice-42 done

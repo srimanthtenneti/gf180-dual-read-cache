@@ -1,0 +1,17 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 02/08/2026 15:27
+
+.SUBCKT gf180_se_latch_sa_compact dout dout_b rbl rbl_ref sen vdd vss
+M$1 vdd \$9 dout_b vdd pfet_03v3 L=0.28U W=4U AS=1.4P AD=1.4P PS=7.4U PD=7.4U
+M$3 vdd \$8 \$9 vdd pfet_03v3 L=0.28U W=4U AS=1.4P AD=1.4P PS=7.4U PD=7.4U
+M$5 rbl sen \$8 vdd pfet_03v3 L=0.28U W=3U AS=1.05P AD=1.05P PS=5.9U PD=5.9U
+M$7 rbl_ref sen \$9 vdd pfet_03v3 L=0.28U W=3U AS=1.05P AD=1.05P PS=5.9U PD=5.9U
+M$9 vdd \$9 \$8 vdd pfet_03v3 L=0.28U W=4U AS=1.4P AD=1.4P PS=7.4U PD=7.4U
+M$11 vdd \$8 dout vdd pfet_03v3 L=0.28U W=4U AS=1.4P AD=1.4P PS=7.4U PD=7.4U
+M$13 vss \$9 dout_b vss nfet_03v3 L=0.28U W=2U AS=0.88P AD=0.88P PS=4.88U
++ PD=4.88U
+M$14 vss \$8 dout vss nfet_03v3 L=0.28U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+M$15 \$10 \$9 \$8 vss nfet_03v3 L=0.28U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+M$16 vss sen \$10 vss nfet_03v3 L=0.28U W=12U AS=3.48P AD=3.48P PS=17.48U
++ PD=17.48U
+M$22 \$10 \$8 \$9 vss nfet_03v3 L=0.28U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+.ENDS gf180_se_latch_sa_compact

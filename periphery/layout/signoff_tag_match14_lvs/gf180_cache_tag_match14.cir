@@ -1,0 +1,75 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 03/08/2026 10:59
+
+.SUBCKT gf180_cache_tag_match14 eval hit hit_n pch_n q0 q1 q10 q11 q12 q13 q2
++ q3 q4 q5 q6 q7 q8 q9 qb0 qb1 qb10 qb11 qb12 qb13 qb2 qb3 qb4 qb5 qb6 qb7 qb8
++ qb9 st0 st1 st10 st11 st12 st13 st2 st3 st4 st5 st6 st7 st8 st9 stb0 stb1
++ stb10 stb11 stb12 stb13 stb2 stb3 stb4 stb5 stb6 stb7 stb8 stb9 valid_n vdd
++ vss
+M$1 vdd hit_n hit vdd pfet_03v3 L=0.28U W=24U AS=6.6P AD=6.6P PS=32.6U PD=32.6U
+M$13 vdd pch_n \$5 vdd pfet_03v3 L=0.28U W=10U AS=2.96P AD=2.96P PS=14.96U
++ PD=14.96U
+M$18 vdd \$5 hit_n vdd pfet_03v3 L=0.28U W=8U AS=2.44P AD=2.44P PS=12.44U
++ PD=12.44U
+M$22 \$6 st0 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$24 \$7 qb0 \$6 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$26 \$8 stb0 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$28 \$7 q0 \$8 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$30 \$9 st1 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$32 \$7 qb1 \$9 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$34 \$10 stb1 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$36 \$7 q1 \$10 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$38 \$11 st2 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$40 \$7 qb2 \$11 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$42 \$12 stb2 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$44 \$7 q2 \$12 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$46 \$13 st3 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$48 \$7 qb3 \$13 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$50 \$14 stb3 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$52 \$7 q3 \$14 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$54 \$15 st4 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$56 \$7 qb4 \$15 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$58 \$16 stb4 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$60 \$7 q4 \$16 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$62 \$17 st5 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$64 \$7 qb5 \$17 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$66 \$18 stb5 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$68 \$7 q5 \$18 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$70 \$19 st6 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$72 \$7 qb6 \$19 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$74 \$20 stb6 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$76 \$7 q6 \$20 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$78 \$21 st7 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$80 \$7 qb7 \$21 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$82 \$22 stb7 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$84 \$7 q7 \$22 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$86 \$23 st8 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$88 \$7 qb8 \$23 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$90 \$24 stb8 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$92 \$7 q8 \$24 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$94 \$25 st9 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$96 \$7 qb9 \$25 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$98 \$26 stb9 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$100 \$7 q9 \$26 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$102 \$27 st10 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$104 \$7 qb10 \$27 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$106 \$28 stb10 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$108 \$7 q10 \$28 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$110 \$29 st11 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$112 \$7 qb11 \$29 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$114 \$30 stb11 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$116 \$7 q11 \$30 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$118 \$31 st12 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$120 \$7 qb12 \$31 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$122 \$32 stb12 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$124 \$7 q12 \$32 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$126 \$33 st13 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$128 \$7 qb13 \$33 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$130 \$34 stb13 \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$132 \$7 q13 \$34 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$134 \$7 valid_n \$5 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$136 vss eval \$7 vss nfet_03v3 L=0.28U W=28U AS=7.64P AD=7.64P PS=37.64U
++ PD=37.64U
+M$150 vss \$5 hit_n vss nfet_03v3 L=0.28U W=4U AS=1.4P AD=1.4P PS=7.4U PD=7.4U
+M$152 vss hit_n hit vss nfet_03v3 L=0.28U W=12U AS=3.48P AD=3.48P PS=17.48U
++ PD=17.48U
+.ENDS gf180_cache_tag_match14

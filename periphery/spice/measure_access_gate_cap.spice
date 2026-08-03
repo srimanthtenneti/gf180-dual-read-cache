@@ -1,0 +1,21 @@
+.title GF180 SRAM read-access gate effective capacitance
+.include /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice nfet_03v3_t
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice noise_corner
+.lib /home/srimanth/.volare/volare/ciel/gf180mcu/versions/78f0ccbb45a0d560890540a1ebc5ccf4d8370c70/gf180mcuD/libs.tech/ngspice/sm141064.ngspice fets_mm
+.temp 25
+
+* Read-access device from the compact 10T cell.  D/S/B are grounded for a
+* repeatable conservative input-capacitance measurement at zero channel bias.
+Vg gate 0 PWL(0 0 1n 0 11n 3.3 12n 3.3)
+Xaccess 0 gate 0 0 nfet_03v3 W=0.70u L=0.50u
+
+.control
+set noaskquit
+tran 1p 12n
+meas tran gate_charge integ i(Vg) from=1n to=11n
+let gate_cap_pf = -gate_charge/3.3*1e12
+print gate_charge gate_cap_pf
+quit
+.endc
+.end
