@@ -87,6 +87,76 @@ flowchart LR
    simulation, PVT/load/RC brackets, and finally top-level routed PEX. The last
    integration stage remains open.
 
+## Concrete use case: an LLM KV hot-block cache
+
+A practical use for this design is a **small on-chip cache for frequently used
+key/value (KV) blocks** beside an LLM attention engine. HBM or external DRAM
+still stores the complete KV state; one or more instances of this macro retain
+the token blocks that the accelerator is consuming now or expects to consume
+next. This is a better fit for the present 2 KiB local macro than treating it as
+the complete KV store, which can be hundreds of MiB or several GiB for a real
+model and context.
+
+```mermaid
+flowchart LR
+    Q[Attention address generator] --> C[Four-way KV hot-block cache]
+    H["HBM / DRAM<br/>complete KV state"] -->|miss fill: four 64-bit beats| C
+    C -->|miss request| H
+    C -->|read port 0: current K beat| K[Q x K stage]
+    C -->|read port 1: next K or V beat| V[Prefetch / V pipeline]
+    N[Newly generated K / V data] -->|one 64-bit write port| C
+```
+
+The cache controller forms an address from the layer, attention head,
+sequence, token block, and 64-bit beat. The exact field encoding may be changed
+by the accelerator's address generator; the cache only requires a stable
+mapping to bank, set, tag, and beat. The four ways reduce conflict misses when
+several sequences, heads, or paged-attention blocks map to the same local set.
+
+A representative access proceeds as follows:
+
+1. The scheduler issues up to two independent KV addresses, one on each read
+   port.
+2. Each port decodes its local row. All four ways are sensed while their tags
+   are compared in parallel.
+3. On a hit, the matching way returns one 64-bit beat. The two ports can
+   therefore return **128 payload bits per cache cycle in aggregate** when both
+   hit; this statement is an interface rate, not a signed-off clock-frequency
+   or bandwidth claim.
+4. On a miss, the controller requests the 32-byte block from HBM/DRAM and fills
+   it through four 64-bit write beats before, or while, retrying the read.
+5. As the model generates a new token, its K or V data is inserted through the
+   write port. Same-row read/write hazards must be detected and stalled or
+   bypassed by the controller.
+
+Read port 0 can continuously supply the current K block for the `Q x K` dot
+product. Read port 1 can independently prefetch the next K block or fetch a V
+beat for another pipelined attention tile. The benefit is concurrency between
+attention work and data preparation; the two ports do not imply that every K
+and V operand for an entire token is delivered in one cycle. The `multi-hit`
+output should be treated as an integrity fault because a set must not contain
+two valid copies of the same tag.
+
+This organization is most useful for sliding-window attention, paged
+attention, shared prefixes, and multi-sequence batching, where recently used
+blocks are likely to be reused but their locations are not perfectly
+predictable. It can reduce HBM transactions and hide part of the memory latency
+while providing a physically local, deterministic interface to the compute
+pipeline.
+
+| Workload or control model | Better local-memory organization |
+|---|---|
+| Irregular, paged, or shared KV blocks | This four-way tagged cache |
+| Fully deterministic compiler-managed tiling | A tagless banked scratchpad |
+
+For an accelerator product, the local macro would normally be replicated into
+banks and given a wider 256- to 1024-bit interface. A complete implementation
+also needs a miss-status/fill engine, replacement policy, DMA connection,
+parity or ECC, read/write hazard handling, optional KV quantization, and
+top-level PEX, timing, power, and reliability signoff. The current GF180 design
+is therefore a transistor-level prototype and hierarchy building block—not a
+drop-in, model-scale KV-cache subsystem.
+
 ## Read and write operation
 
 Each read port has independent decode, RWL, RBL, sense, tag, and mux paths.
