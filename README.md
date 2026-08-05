@@ -87,6 +87,76 @@ flowchart LR
    simulation, PVT/load/RC brackets, and finally top-level routed PEX. The last
    integration stage remains open.
 
+## Concrete use case: an LLM KV hot-block cache
+
+A practical use for this design is a **small on-chip cache for frequently used
+key/value (KV) blocks** beside an LLM attention engine. HBM or external DRAM
+still stores the complete KV state; one or more instances of this macro retain
+the token blocks that the accelerator is consuming now or expects to consume
+next. This is a better fit for the present 2 KiB local macro than treating it as
+the complete KV store, which can be hundreds of MiB or several GiB for a real
+model and context.
+
+```mermaid
+flowchart LR
+    Q[Attention address generator] --> C[Four-way KV hot-block cache]
+    H["HBM / DRAM<br/>complete KV state"] -->|miss fill: four 64-bit beats| C
+    C -->|miss request| H
+    C -->|read port 0: current K beat| K[Q x K stage]
+    C -->|read port 1: next K or V beat| V[Prefetch / V pipeline]
+    N[Newly generated K / V data] -->|one 64-bit write port| C
+```
+
+The cache controller forms an address from the layer, attention head,
+sequence, token block, and 64-bit beat. The exact field encoding may be changed
+by the accelerator's address generator; the cache only requires a stable
+mapping to bank, set, tag, and beat. The four ways reduce conflict misses when
+several sequences, heads, or paged-attention blocks map to the same local set.
+
+A representative access proceeds as follows:
+
+1. The scheduler issues up to two independent KV addresses, one on each read
+   port.
+2. Each port decodes its local row. All four ways are sensed while their tags
+   are compared in parallel.
+3. On a hit, the matching way returns one 64-bit beat. The two ports can
+   therefore return **128 payload bits per cache cycle in aggregate** when both
+   hit; this statement is an interface rate, not a signed-off clock-frequency
+   or bandwidth claim.
+4. On a miss, the controller requests the 32-byte block from HBM/DRAM and fills
+   it through four 64-bit write beats before, or while, retrying the read.
+5. As the model generates a new token, its K or V data is inserted through the
+   write port. Same-row read/write hazards must be detected and stalled or
+   bypassed by the controller.
+
+Read port 0 can continuously supply the current K block for the `Q x K` dot
+product. Read port 1 can independently prefetch the next K block or fetch a V
+beat for another pipelined attention tile. The benefit is concurrency between
+attention work and data preparation; the two ports do not imply that every K
+and V operand for an entire token is delivered in one cycle. The `multi-hit`
+output should be treated as an integrity fault because a set must not contain
+two valid copies of the same tag.
+
+This organization is most useful for sliding-window attention, paged
+attention, shared prefixes, and multi-sequence batching, where recently used
+blocks are likely to be reused but their locations are not perfectly
+predictable. It can reduce HBM transactions and hide part of the memory latency
+while providing a physically local, deterministic interface to the compute
+pipeline.
+
+| Workload or control model | Better local-memory organization |
+|---|---|
+| Irregular, paged, or shared KV blocks | This four-way tagged cache |
+| Fully deterministic compiler-managed tiling | A tagless banked scratchpad |
+
+For an accelerator product, the local macro would normally be replicated into
+banks and given a wider 256- to 1024-bit interface. A complete implementation
+also needs a miss-status/fill engine, replacement policy, DMA connection,
+parity or ECC, read/write hazard handling, optional KV quantization, and
+top-level PEX, timing, power, and reliability signoff. The current GF180 design
+is therefore a transistor-level prototype and hierarchy building block—not a
+drop-in, model-scale KV-cache subsystem.
+
 ## Read and write operation
 
 Each read port has independent decode, RWL, RBL, sense, tag, and mux paths.
@@ -374,6 +444,95 @@ Still required before a silicon-ready claim:
 - characterize SS/TT/FF voltage/RC corners on the integrated macro;
 - run cell-mismatch, sense-offset, and Monte Carlo yield analysis;
 - check power-up, supply noise, long retention, EM/IR, and antenna constraints.
+
+## Engineering learnings
+
+The following conclusions come from the implemented GF180 blocks and the
+verification evidence above. They are design lessons, not additional signoff
+claims.
+
+### Architecture
+
+- **Independent read ports require independent paths.** Adding a second read
+  stack to the 10T cell is only part of the solution. Each port also needs its
+  own RWL decode, RBL, precharge, sense timing, and output path; otherwise a
+  shared peripheral becomes the true throughput limit.
+- **Decoupled read stacks greatly simplify read stability.** The storage nodes
+  are not directly disturbed by an asserted read wordline. This allowed
+  simultaneous same-row and different-row reads, repeated read-disturb tests,
+  and half-select checks to pass in the current extracted-device matrix. The
+  cost is four extra transistors per cell plus duplicated read routing.
+- **Parallel way access is a deliberate latency-for-energy trade.** Sensing all
+  four ways while comparing tags removes a serial tag-then-data step, but it
+  activates four arrays to return one matching word. Way prediction or a
+  sequential lookup could reduce dynamic energy if the application can accept
+  an extra stage or occasional replay.
+- **A single write port still needs explicit scheduling.** Two reads can
+  proceed independently, but a same-row read/write collision is not inherently
+  resolved by the cell. The controller must stall, forward, or define the
+  returned value.
+- **Small local arrays are easier to drive and characterize.** The 64-row slice
+  limits wordline and bitline length; the 256 MiB target is obtained by banking
+  these slices rather than building one monolithic array. The bank-selection
+  and interconnect hierarchy must eventually be included in the latency and
+  power budget.
+
+### Circuit and layout
+
+- **Bitcell pitch becomes a hard physical interface.** Matching the precharge
+  cell to the 7 um bitcell width avoids column-pitch expansion. Decoder,
+  sensing, write, tag, and mux placement should likewise be planned from array
+  pitch and routing demand, not optimized as unrelated rectangles.
+- **Critical paths benefited from custom 3.3 V circuits.** In this environment,
+  the available 5 V-tolerant standard-cell baseline did not meet the intended
+  latency. Custom predecode, tapered wordline drive, sensing, dynamic tag
+  comparison, and transmission-gate selection produced a block-level component
+  sum of 860.72 to 976.00 ps across the characterized anchors. That sum is a
+  useful budget, not a routed-macro timing result.
+- **A tracking reference is only useful when timing tracks too.** The replica
+  RBL helps the sense amplifier follow process, voltage, temperature, and load,
+  but precharge release, wordline assertion, reference development, and sense
+  enable must remain ordered with margin. Extracted control-net skew can undo
+  the benefit of a well-matched replica circuit.
+- **Leaf compaction does not predict final macro area.** Diffusion sharing,
+  folding, and shared routing recovered substantial block area, but the final
+  size will be dominated by array tiling, power delivery, control routing,
+  pin access, and spacing between repeated structures. The 5.2367 mm2 GDS is
+  therefore retained as a placement experiment, not advertised as the final
+  four-way macro area.
+- **Power connectivity must be designed across hierarchy boundaries.** A block
+  may be geometrically DRC clean and have matching extracted circuit pairs
+  while still failing the top-level `vss` must-connect requirement. Higher-level
+  VDD/VSS straps and legal connection points need to be part of the floorplan,
+  not left as a post-layout repair.
+
+### Verification
+
+- **DRC, LVS, extraction, and functional simulation answer different
+  questions.** DRC checks geometry, LVS compares connectivity, extracted-device
+  simulation exercises recovered transistors, and PEX adds the routed
+  interconnect parasitics that determine final delay. Passing one level cannot
+  substitute for the next.
+- **Exhaustive local tests found more than a few directed vectors would.** The
+  64x79 one-way array was checked across all 5,056 storage locations and 7,426
+  extracted-device observations, including dual-port, disturb, hold, PVT, and
+  load cases. Exhaustive testing is practical at this hierarchy level and
+  should be preserved as ways and banks are integrated.
+- **Report margin, not only pass/fail.** The weakest observed RBL separation was
+  461.46 mV against a 198 mV requirement. Keeping both values makes regression
+  visible before a test crosses the failure threshold.
+- **Mixed PVT anchors do not isolate temperature dependence.** The current
+  anchors change process, voltage, and temperature together. They bracket named
+  operating cases, but a separate one-variable sweep is required to attribute
+  a change specifically to temperature, supply, or process.
+- **Explicit lumped loads are a stepping stone, not final RC evidence.** They
+  are valuable for sensitivity and bracketing, while only the fully routed
+  macro PEX can expose coupling, control skew, asymmetric routes, and the real
+  distributed wordline/bitline behavior.
+- **Deterministic corners do not establish yield.** The remaining Monte Carlo
+  work is necessary to measure bitcell mismatch, sense-amplifier offset, and
+  low-probability failures. Nominal and SS/TT/FF success should not be converted
+  into a yield claim.
 
 ## Source and evidence map
 
